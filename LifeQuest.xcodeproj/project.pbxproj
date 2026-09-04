@@ -27,27 +27,58 @@
 		29F2C53130489E150095D281 /* LifeQuest.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LifeQuest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		29F2C54730489E160095D281 /* LifeQuestTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LifeQuestTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		29F2C55130489E160095D281 /* LifeQuestUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LifeQuestUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		29F2C5FC304B51990095D281 /* LifeQuestnoUI.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = LifeQuestnoUI.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		29F2C55930489E160095D281 /* Exceptions for "LifeQuest" folder in "LifeQuest" target */ = {
+		29F2C58930489ED00095D281 /* Exceptions for "LifeQuest" folder in "LifeQuest" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				"/Localized: LaunchScreen.storyboard",
+				"/Localized: Main.storyboard",
+				AppDelegate.swift,
+				Assets.xcassets,
+				Models/Character.swift,
+				Models/Enums.swift,
+				Models/Quest.swift,
+				Models/Reward.swift,
+				SceneDelegate.swift,
+				ViewController.swift,
+				ViewModels/CharacterViewModel.swift,
+				ViewModels/QuestViewModel.swift,
+				ViewModels/ShopViewModel.swift,
+				Views/DashboardView.swift,
+				Views/QuestBoardView.swift,
+				Views/ShopView.swift,
 			);
 			target = 29F2C53030489E150095D281 /* LifeQuest */;
+		};
+		29F2C58A30489ED00095D281 /* Exceptions for "LifeQuest" folder in "LifeQuestUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"/Localized: LaunchScreen.storyboard",
+				"/Localized: Main.storyboard",
+				AppDelegate.swift,
+				Assets.xcassets,
+				Info.plist,
+				Models/Character.swift,
+				Models/Enums.swift,
+				Models/Quest.swift,
+				Models/Reward.swift,
+				SceneDelegate.swift,
+				ViewController.swift,
+				ViewModels/CharacterViewModel.swift,
+				ViewModels/QuestViewModel.swift,
+				ViewModels/ShopViewModel.swift,
+				Views/DashboardView.swift,
+				Views/QuestBoardView.swift,
+				Views/ShopView.swift,
+			);
+			target = 29F2C55030489E160095D281 /* LifeQuestUITests */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		29F2C53330489E150095D281 /* LifeQuest */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				29F2C55930489E160095D281 /* Exceptions for "LifeQuest" folder in "LifeQuest" target */,
-			);
-			path = LifeQuest;
-			sourceTree = "<group>";
-		};
 		29F2C54A30489E160095D281 /* LifeQuestTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = LifeQuestTests;
@@ -56,6 +87,15 @@
 		29F2C55430489E160095D281 /* LifeQuestUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = LifeQuestUITests;
+			sourceTree = "<group>";
+		};
+		29F2C58230489ED00095D281 /* LifeQuest */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				29F2C58930489ED00095D281 /* Exceptions for "LifeQuest" folder in "LifeQuest" target */,
+				29F2C58A30489ED00095D281 /* Exceptions for "LifeQuest" folder in "LifeQuestUITests" target */,
+			);
+			path = LifeQuest;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -88,7 +128,8 @@
 		29F2C52830489E150095D281 = {
 			isa = PBXGroup;
 			children = (
-				29F2C53330489E150095D281 /* LifeQuest */,
+				29F2C5FC304B51990095D281 /* LifeQuestnoUI.xctestplan */,
+				29F2C58230489ED00095D281 /* LifeQuest */,
 				29F2C54A30489E160095D281 /* LifeQuestTests */,
 				29F2C55430489E160095D281 /* LifeQuestUITests */,
 				29F2C53230489E150095D281 /* Products */,
@@ -119,9 +160,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				29F2C53330489E150095D281 /* LifeQuest */,
 			);
 			name = LifeQuest;
 			packageProductDependencies = (
@@ -168,6 +206,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				29F2C55430489E160095D281 /* LifeQuestUITests */,
+				29F2C58230489ED00095D281 /* LifeQuest */,
 			);
 			name = LifeQuestUITests;
 			packageProductDependencies = (

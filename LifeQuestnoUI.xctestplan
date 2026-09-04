@@ -1,0 +1,29 @@
+{
+  "configurations" : [
+    {
+      "id" : "A1A9D3C7-7BF4-4A26-BD67-91D1E48CBC2D",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:LifeQuest.xcodeproj",
+      "identifier" : "29F2C53030489E150095D281",
+      "name" : "LifeQuest"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:LifeQuest.xcodeproj",
+        "identifier" : "29F2C54630489E160095D281",
+        "name" : "LifeQuestTests"
+      }
+    }
+  ],
+  "version" : 1
+}

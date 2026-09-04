@@ -10,8 +10,15 @@ import Testing
 
 struct LifeQuestTests {
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+    @Test("Tests can run") func testEnvironment_IsRunningTests(){
+        #expect(true, "This test always passes.")
+    }
+    
+    @Test func testEnvironment_IsConfiguredAndRunning(){
+        let sut = CharacterViewModel()
+        
+        #expect(sut.character.level == 1, "The character model should be initialized with a level of 1")
+        
     }
 
 }
