@@ -43,6 +43,23 @@ struct ShopViewModleTests {
         #expect(cost == expectedCost)
     }
     
+    @Test("Must have enough gold to purchase reward", arguments:
+    [
+        (49, false),
+        (50, true),
+        (150, true)
+    ])
+    func testPurchaseReward_PreventsSequenceBreaking(playerGold: Int, canAfford: Bool)  {
+        let sut = ShopViewModel()
+        sut.createReward(name: "Test Reward", goldCost: 50)
+        let rewardID = sut.availableRewards[0].id
+        
+        let ableToPurchase = sut.purchaseReward(rewardID: rewardID, currentGold: playerGold)
+        
+        #expect(ableToPurchase == canAfford)
+        
+        
+    }
     
-
+    
 }
