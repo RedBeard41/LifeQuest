@@ -143,7 +143,17 @@ struct CharacterViewModelTests {
         #expect(sut.character.gold == expectedResult)
     }
     
+    @Test("Cannot add negative gold", arguments:
+    [
+        (100, -50, 100)
+    ])
+    func testAddGold_IgnoresNegativeInputs(startGold: Int, addedGold: Int, expectedResult: Int) {
+        let sut = CharacterViewModel()
+        sut.character.gold = startGold
+        
+        sut.addGold(amount: addedGold)
+        
+        #expect(sut.character.gold == expectedResult)
+    }
     
-    
-
 }

@@ -77,6 +77,9 @@ class CharacterViewModel: ObservableObject {
     }
     
     func addGold(amount: Int){
+        var amount = amount
+        amount = max(0,amount)
+        
         let maxCap = 99999
         character.gold = min(character.gold + amount, maxCap)
     }
