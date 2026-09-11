@@ -8,7 +8,7 @@
 import Testing
 @testable import LifeQuest
 
-struct ShopViewModleTests {
+struct ShopViewModelTests {
 
     @Test("Created Reward gets added to list") func testCreateReward_AddToActiveList() {
         let sut = ShopViewModel()
