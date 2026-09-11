@@ -16,17 +16,8 @@ class QuestViewModel: ObservableObject {
     func createNewQuest(title: String, categories: [StatCategory], difficulty: Double, frequency: QuestFrequency){
         let difficulty = clampDifficulty(difficulty)
         
-        let frequencyMultiplier: Double = switch frequency {
-            case .daily:
-                1.5
-            case .weekly:
-                2.0
-            case .oneOff:
-                1.0
-            }
-        
         let baseXP = 100
-        let earnedXP = Int(Double(baseXP) * difficulty * frequencyMultiplier)
+        let earnedXP: Int = calculateDynamicXP(difficulty: difficulty, frequency: frequency, baseXP: baseXP)
         
         let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, earnedXP: earnedXP)
         
@@ -36,6 +27,19 @@ class QuestViewModel: ObservableObject {
     
     func completeQuest(questID: UUID) ->Quest?{
         return nil
+    }
+    
+    private func calculateDynamicXP(difficulty: Double, frequency: QuestFrequency, baseXP: Int)->Int{
+        let frequencyMultiplier: Double = switch frequency {
+            case .daily:
+                1.5
+            case .weekly:
+                2.0
+            case .oneOff:
+                1.0
+            }
+        
+        return Int(Double(baseXP) * difficulty * frequencyMultiplier)
     }
     private func clampDifficulty(_ difficulty: Double) -> Double {
         return min(max(difficulty, 1.0), 5.0)
