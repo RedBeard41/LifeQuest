@@ -14,6 +14,10 @@ class QuestViewModel: ObservableObject {
     
     func createNewQuest(title: String, categories: [StatCategory], difficulty: Double, frequency: QuestFrequency){
         
+        
+        let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency)
+        activeQuests.append(quest)
+        
     }
     
     func completeQuest(questID: UUID) ->Quest?{
