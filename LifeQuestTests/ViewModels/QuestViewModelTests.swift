@@ -80,11 +80,11 @@ struct QuestViewModelTests {
         #expect(quest.earnedGold == expectedGold)
     }
     
-    @Test("Created Quests splits 10% of XP between stats evenly",arguments:
+    @Test("Created Quests splits 1% of XP between stats evenly with a minimum of 1",arguments:
     [
-        ([StatCategory.strength], 100),
-        ([StatCategory.strength, StatCategory.focus], 50),
-        ([StatCategory.intelligence, StatCategory.strength, StatCategory.charisma, StatCategory.focus], 25)
+        ([StatCategory.strength], 1),
+        ([StatCategory.strength, StatCategory.focus], 1),
+        ([StatCategory.intelligence, StatCategory.strength, StatCategory.charisma, StatCategory.focus], 1)
     ])
     func testCreateNewQuest_SplitsStatPoolevenly(categories: [StatCategory], expectedXPPerCategory: Int) {
         let sut = QuestViewModel()
