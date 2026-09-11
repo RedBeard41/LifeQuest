@@ -61,5 +61,14 @@ struct ShopViewModleTests {
         
     }
     
-    
+    @Test("Purchasing reward removes it from the list")
+    func testPurchaseReward_RemovesFromAvailableList() {
+        let sut = ShopViewModel()
+        sut.createReward(name: "Test Reward", goldCost: 50)
+        
+        let rewardID = sut.availableRewards[0].id
+        _ = sut.purchaseReward(rewardID: rewardID, currentGold: 50)
+        
+        #expect(sut.availableRewards.count == 0)
+    }
 }
