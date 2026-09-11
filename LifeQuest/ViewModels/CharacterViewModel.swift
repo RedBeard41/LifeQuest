@@ -84,6 +84,14 @@ class CharacterViewModel: ObservableObject {
         character.gold = min(character.gold + amount, maxCap)
     }
     
+    func deductGold(amount: Int){
+        var amount = amount
+        amount = max(0,amount)
+        
+        
+        character.gold = max(character.gold - amount,0)
+    }
+    
    
 }
 

@@ -156,4 +156,19 @@ struct CharacterViewModelTests {
         #expect(sut.character.gold == expectedResult)
     }
     
+    @Test("Cannot deduct below zero", arguments:
+    [
+        (100,50,50),
+        (50,50,0),
+        (50,100,0)
+    ])
+    func testDeductGold_RespectsZeroFloor(startGold: Int, deductedGold: Int, expectedResult: Int) {
+        let sut = CharacterViewModel()
+        sut.character.gold = startGold
+        
+        sut.deductGold(amount: deductedGold)
+        
+        #expect(sut.character.gold == expectedResult)
+    }
+    
 }
