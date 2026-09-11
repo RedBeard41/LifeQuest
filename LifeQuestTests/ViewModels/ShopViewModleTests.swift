@@ -27,5 +27,22 @@ struct ShopViewModleTests {
         
         #expect(sut.availableRewards.count == 1)
     }
+    
+    @Test("Created Rewards cannot have a negative cost", arguments:
+        [
+            (50,50),
+            (0,0),
+            (-100,0)
+        ])
+    func testCreateReward_PreventsNegativeCosts(inputCost: Int, expectedCost: Int ) {
+        let sut = ShopViewModel()
+        
+        sut.createReward(name: "Test Reward", goldCost: inputCost)
+        
+        let cost = sut.availableRewards[0].goldCost
+        #expect(cost == expectedCost)
+    }
+    
+    
 
 }

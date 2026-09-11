@@ -13,7 +13,8 @@ class ShopViewModel: ObservableObject {
     @Published var availableRewards: [Reward] = []
     
     func createReward(name: String, goldCost: Int) {
-        
+        var goldCost = goldCost
+        if goldCost < 0 { goldCost = 0 }
         if !availableRewards.contains(where: { $0.title == name })
         {
             let newReward = Reward(title: name, goldCost: goldCost)
