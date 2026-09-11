@@ -128,6 +128,21 @@ struct CharacterViewModelTests {
             
     }
     
+    @Test("Adding Gold cannot exceed Cap", arguments:
+    [
+        (100,50, 150),
+        (99000,999,99999),
+        (99000, 5000, 99999)
+    ])
+    func testAddgold_EnfocesMaximumCap(startGold: Int, addedGold: Int, expectedResult: Int) {
+        let sut = CharacterViewModel()
+        sut.character.gold = startGold
+        
+        sut.addGold(amount: addedGold)
+        
+        #expect(sut.character.gold == expectedResult)
+    }
+    
     
     
 
