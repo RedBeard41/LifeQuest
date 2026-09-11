@@ -16,7 +16,20 @@ class QuestViewModel: ObservableObject {
     func createNewQuest(title: String, categories: [StatCategory], difficulty: Double, frequency: QuestFrequency){
         let difficulty = clampDifficulty(difficulty)
         
-        let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency)
+        let frequencyMultiplier: Double = switch frequency {
+            case .daily:
+                1.5
+            case .weekly:
+                2.0
+            case .oneOff:
+                1.0
+            }
+        
+        let baseXP = 100
+        let earnedXP = Int(Double(baseXP) * difficulty * frequencyMultiplier)
+        
+        let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, earnedXP: earnedXP)
+        
         activeQuests.append(quest)
         
     }
