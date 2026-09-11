@@ -19,13 +19,20 @@ class QuestViewModel: ObservableObject {
         let baseXP = 100
         let earnedXP: Int = calculateDynamicXP(difficulty: difficulty, frequency: frequency, baseXP: baseXP)
         let earnedGold: Int = Int(earnedXP/10)
-        let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, earnedXP: earnedXP, earnedGold: earnedGold)
+        let earnedStat: Int = Int(earnedXP/categories.count)
+        let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, earnedXP: earnedXP, earnedGold: earnedGold, earnedStat: earnedStat)
         
         activeQuests.append(quest)
         
     }
     
     func completeQuest(questID: UUID) ->Quest?{
+        let quest = activeQuests.first(where: { $0.id == questID })
+        if var quest {
+            quest.isCompleted.toggle()
+            activeQuests.removeAll(where: { $0.id == questID })
+            return quest
+        }
         return nil
     }
     

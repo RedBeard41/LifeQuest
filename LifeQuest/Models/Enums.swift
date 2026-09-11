@@ -7,14 +7,14 @@
 
 import Foundation
 
-enum StatCategory {
+enum StatCategory: Equatable, Sendable {
     case intelligence
     case strength
     case focus
     case charisma
 }
 
-enum QuestFrequency {
+enum QuestFrequency: Equatable, Sendable {
     case oneOff, daily, weekly
 }
 

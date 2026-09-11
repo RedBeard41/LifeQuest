@@ -69,5 +69,42 @@ struct QuestViewModelTests {
         #expect(quest.earnedGold == expectedGold)
     }
     
+    @Test("Created Quests splits 10% of XP between stats evenly",arguments:
+    [
+        ([StatCategory.strength], 100),
+        ([StatCategory.strength, StatCategory.focus], 50),
+        ([StatCategory.intelligence, StatCategory.strength, StatCategory.charisma, StatCategory.focus], 25)
+    ])
+    func testCreateNewQuest_SplitsStatPoolevenly(categories: [StatCategory], expectedXPPerCategory: Int) {
+        let sut = QuestViewModel()
+        
+        sut.createNewQuest(title: "Test Quest", categories: categories, difficulty: 1.0, frequency: .oneOff)
+        
+        let quest = sut.activeQuests.first!
+        
+        #expect(quest.earnedStat == expectedXPPerCategory)
+    }
     
+    @Test("Completed quests is removed from Active list")
+    func testCompoleteQuest_ReturnsQuestAndRemovesFromActiveList() {
+        let sut = QuestViewModel()
+        sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 1.0, frequency: .oneOff)
+        let originalQuest = sut.activeQuests.first!
+        
+        let completedQuest = sut.completeQuest(questID: originalQuest.id)!
+        
+        #expect(sut.activeQuests.isEmpty)
+        #expect(completedQuest.id == originalQuest.id)
+    }
+    
+    @Test("Completed quests enforces idempotency")
+    func testCompleteQuest_EnforcesIdempotency() {
+        let sut = QuestViewModel()
+        sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 1.0, frequency: .oneOff)
+        let originalQuest = sut.activeQuests.first!
+        
+        _ = sut.completeQuest(questID: originalQuest.id)!
+        let secondAttemptedQuest = sut.completeQuest(questID: originalQuest.id)
+        #expect(secondAttemptedQuest == nil)
+    }
 }

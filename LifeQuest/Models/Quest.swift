@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Quest: Identifiable {
+struct Quest: Identifiable, Equatable, Sendable {
     let id = UUID()
     var title: String
     var categories: [StatCategory]
