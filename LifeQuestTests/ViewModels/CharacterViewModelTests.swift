@@ -171,4 +171,17 @@ struct CharacterViewModelTests {
         #expect(sut.character.gold == expectedResult)
     }
     
+    @Test("Cannot deduct negative gold", arguments:
+            [
+                (100, -50, 100)
+            ])
+    func testDeductGold_IgnoresNegativeInputs(startGold: Int, deductedGold: Int, expectedResult: Int) {
+        let sut = CharacterViewModel()
+        sut.character.gold = startGold
+        
+        sut.deductGold(amount: deductedGold)
+        
+        #expect(sut.character.gold == expectedResult)
+    }
+    
 }
