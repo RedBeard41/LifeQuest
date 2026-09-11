@@ -86,7 +86,20 @@ struct GameIntegrationTests {
     }
     
     
-    
+    @Test("Failed Purchase doesn't affect Character's gold")
+    func testFailedPurchase_ProtectsCharacterGold() {
+        let characterVM = CharacterViewModel()
+        let shopVM = ShopViewModel()
+        characterVM.addGold(amount: 10)
+        shopVM.createReward(name: "Test Reward", goldCost: 500)
+        let reward = shopVM.availableRewards.first!
+        
+       _ = shopVM.purchaseReward(rewardID: reward.id, currentGold: characterVM.character.gold)
+        
+        #expect(characterVM.character.gold == 10)
+        #expect(shopVM.availableRewards.count == 1)
+        
+    }
     
     
     
