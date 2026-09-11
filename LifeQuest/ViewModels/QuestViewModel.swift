@@ -14,15 +14,17 @@ class QuestViewModel: ObservableObject {
     
     
     func createNewQuest(title: String, categories: [StatCategory], difficulty: Double, frequency: QuestFrequency){
-        let difficulty = clampDifficulty(difficulty)
-        
-        let baseXP = 100
-        let earnedXP: Int = calculateDynamicXP(difficulty: difficulty, frequency: frequency, baseXP: baseXP)
-        let earnedGold: Int = Int(earnedXP/10)
-        let earnedStat: Int = Int(earnedXP/categories.count)
-        let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, earnedXP: earnedXP, earnedGold: earnedGold, earnedStat: earnedStat)
-        
-        activeQuests.append(quest)
+        if !activeQuests.contains(where: { $0.title == title }){
+            let difficulty = clampDifficulty(difficulty)
+            
+            let baseXP = 100
+            let earnedXP: Int = calculateDynamicXP(difficulty: difficulty, frequency: frequency, baseXP: baseXP)
+            let earnedGold: Int = Int(earnedXP/10)
+            let earnedStat: Int = Int(earnedXP/categories.count)
+            let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, earnedXP: earnedXP, earnedGold: earnedGold, earnedStat: earnedStat)
+            
+            activeQuests.append(quest)
+        }
         
     }
     

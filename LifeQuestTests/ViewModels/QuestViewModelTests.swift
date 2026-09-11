@@ -21,6 +21,17 @@ struct QuestViewModelTests {
         #expect(sut.activeQuests.count == 1)
     }
     
+    @Test("Cannot create a duplicate quest")
+    func testCreateNewQuest_PreventsDuplicates() {
+        let sut = QuestViewModel()
+        
+        sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 2.0, frequency: .daily)
+        sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 2.0, frequency: .daily)
+        
+        #expect(sut.activeQuests.count == 1)
+    
+    }
+    
     @Test("Created quest has a difficulty between 1.0 to 5.0", arguments:
             [
                 (0.0, 1.0),
