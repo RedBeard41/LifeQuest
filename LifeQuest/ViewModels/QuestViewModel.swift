@@ -27,10 +27,21 @@ class QuestViewModel: ObservableObject {
             let earnedGold: Int = Int(earnedXP/10)
             let statPool = earnedXP / 100
             let earnedStat: Int = categories.isEmpty ? 0 : max((statPool/categories.count), 1)
-            let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, earnedXP: earnedXP, earnedGold: earnedGold, earnedStat: earnedStat)
+            let status = calculateQuestStatus(startDate: startDate)
+            let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, status: status, earnedXP: earnedXP, earnedGold: earnedGold, earnedStat: earnedStat)
             activeQuests.append(quest)
            _ = updateQuestDates(questID: quest.id, startDate: startDate, endDate: endDate)
         }
+        
+    }
+    
+    func calculateQuestStatus(startDate: Date?) -> QuestStatus {
+        if let startDate = startDate, self.clock.now < startDate {
+            return .upcoming
+        }
+        return .active
+        
+        
         
     }
     
@@ -38,21 +49,22 @@ class QuestViewModel: ObservableObject {
         guard let index = activeQuests.firstIndex(where: { $0.id == questID }) else { return false}
         let quest = activeQuests[index]
         
-        let proposedStart = startDate ?? quest.startDate
+        var proposedStart = startDate ?? quest.startDate
         let proposedEnd = endDate ?? quest.endDate
+        
+        if proposedStart == nil && proposedEnd != nil {
+            proposedStart = self.clock.now
+        }
+        
         
         guard validateQuestDates(frequency: quest.frequency, start: proposedStart, end: proposedEnd, now: self.clock.now)
         else { return false }
         
+        activeQuests[index].startDate = proposedStart
+        activeQuests[index].endDate = proposedEnd
         
-        if endDate != nil {
-            activeQuests[index].startDate = self.clock.now
-            activeQuests[index].endDate = endDate
-        }
+        activeQuests[index].status = calculateQuestStatus(startDate: proposedStart)
         
-        if startDate != nil {
-            activeQuests[index].startDate = startDate
-        }
         return true
         
     }
@@ -78,6 +90,16 @@ class QuestViewModel: ObservableObject {
         return true
         
         
+    }
+    
+    func evaluateTimePassage(){
+        for index in activeQuests.indices {
+            if let start = activeQuests[index].startDate,
+                start <= self.clock.now {
+                activeQuests[index].status = .active
+                
+            }
+        }
     }
     
     func completeQuest(questID: UUID) ->Quest?{
