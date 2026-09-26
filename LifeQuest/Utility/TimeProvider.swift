@@ -17,10 +17,3 @@ struct SystemClock: TimeProvider {
     }
 }
 
-class FakeClock: TimeProvider {
-    var now: Date
-    
-    init(currentDate: Date) {
-        self.now = currentDate
-    }
-}
