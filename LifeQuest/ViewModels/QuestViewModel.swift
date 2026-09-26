@@ -29,23 +29,27 @@ class QuestViewModel: ObservableObject {
             let earnedStat: Int = categories.isEmpty ? 0 : max((statPool/categories.count), 1)
             let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, earnedXP: earnedXP, earnedGold: earnedGold, earnedStat: earnedStat)
             activeQuests.append(quest)
-            updateQuestDates(questID: quest.id, startDate: startDate, endDate: endDate)
+           _ = updateQuestDates(questID: quest.id, startDate: startDate, endDate: endDate)
         }
         
     }
     
-    func updateQuestDates(questID: UUID, startDate: Date? = nil, endDate: Date? = nil){
-        guard let index = activeQuests.firstIndex(where: { $0.id == questID }) else { return }
+    func updateQuestDates(questID: UUID, startDate: Date? = nil, endDate: Date? = nil) -> Bool{
+        guard let index = activeQuests.firstIndex(where: { $0.id == questID }) else { return false}
         
         
         if endDate != nil {
             activeQuests[index].startDate = self.clock.now
             activeQuests[index].endDate = endDate
+            return true
+            
         }
         
         if startDate != nil {
             activeQuests[index].startDate = startDate
+            return true
         }
+        return false
         
     }
     
