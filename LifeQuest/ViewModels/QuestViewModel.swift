@@ -18,7 +18,7 @@ class QuestViewModel: ObservableObject {
     }
     
     
-    func createNewQuest(title: String, categories: [StatCategory], difficulty: Double, frequency: QuestFrequency){
+    func createNewQuest(title: String, categories: [StatCategory], difficulty: Double, frequency: QuestFrequency, startDate: Date? = nil, endDate: Date? = nil){
         if !activeQuests.contains(where: { $0.title == title }) {
             let difficulty = clampDifficulty(difficulty)
             
@@ -28,7 +28,23 @@ class QuestViewModel: ObservableObject {
             let statPool = earnedXP / 100
             let earnedStat: Int = categories.isEmpty ? 0 : max((statPool/categories.count), 1)
             let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, earnedXP: earnedXP, earnedGold: earnedGold, earnedStat: earnedStat)
-                    activeQuests.append(quest)
+            activeQuests.append(quest)
+            updateQuestDates(questID: quest.id, startDate: startDate, endDate: endDate)
+        }
+        
+    }
+    
+    func updateQuestDates(questID: UUID, startDate: Date? = nil, endDate: Date? = nil){
+        guard let index = activeQuests.firstIndex(where: { $0.id == questID }) else { return }
+        
+        
+        if endDate != nil {
+            activeQuests[index].startDate = self.clock.now
+            activeQuests[index].endDate = endDate
+        }
+        
+        if startDate != nil {
+            activeQuests[index].startDate = startDate
         }
         
     }
