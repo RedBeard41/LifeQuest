@@ -8,7 +8,7 @@
 import Foundation
 
 enum QuestStatus: String, Equatable, Sendable {
-    case active, completed, expired, abandoned
+    case active, completed, expired, abandoned, upcoming
 }
 struct Quest: Identifiable, Equatable, Sendable {
     let id = UUID()

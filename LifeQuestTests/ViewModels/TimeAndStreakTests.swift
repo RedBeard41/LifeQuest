@@ -44,6 +44,20 @@ struct TimeAndStreakTests {
         
     }
     
+    @Test("Create Quest assigns initial Status based on start Date", arguments: [
+        (Date.testDate(dayOffset: 1), QuestStatus.upcoming),
+        (Date.testDate(dayOffset: 0, hourOffset: 0), QuestStatus.active),
+        (Date.testDate(dayOffset: -1), QuestStatus.active),
+        (nil, QuestStatus.active)
+    ])
+    func testCreateQuest_AssignsInitialStatusBasedOnStartDate(startDate: Date?, expectedStatus: QuestStatus) {
+        sut.createNewQuest(title: "Test Quests", categories: [.strength], difficulty: 2.0, frequency: .oneOff, startDate: startDate, endDate: nil )
+        
+        let quest = sut.activeQuests.first!
+        #expect(quest.status == expectedStatus)
+        
+    }
+    
     @Test("Updating quest dates validates start and end boundaries", arguments: [
         (QuestFrequency.daily,
          Date.testDate(dayOffset: 0, hourOffset: -1),
@@ -83,9 +97,8 @@ struct TimeAndStreakTests {
         
         #expect(result == expectedSuccess)
         
-        
-        
-        
     }
+    
+    
 
 }
