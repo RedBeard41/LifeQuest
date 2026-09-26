@@ -36,20 +36,47 @@ class QuestViewModel: ObservableObject {
     
     func updateQuestDates(questID: UUID, startDate: Date? = nil, endDate: Date? = nil) -> Bool{
         guard let index = activeQuests.firstIndex(where: { $0.id == questID }) else { return false}
+        let quest = activeQuests[index]
+        
+        let proposedStart = startDate ?? quest.startDate
+        let proposedEnd = endDate ?? quest.endDate
+        
+        guard validateQuestDates(frequency: quest.frequency, start: proposedStart, end: proposedEnd, now: self.clock.now)
+        else { return false }
         
         
         if endDate != nil {
             activeQuests[index].startDate = self.clock.now
             activeQuests[index].endDate = endDate
-            return true
-            
         }
         
         if startDate != nil {
             activeQuests[index].startDate = startDate
-            return true
         }
-        return false
+        return true
+        
+    }
+    
+    func validateQuestDates(frequency: QuestFrequency, start: Date?, end: Date?, now: Date) -> Bool{
+        if let start = start, start < now { return false}
+        if let end = end, end < now {return false}
+        
+        if let start = start, let end = end {
+            if end < start {return false}
+            
+            let duration = end.timeIntervalSince(start)
+            
+            switch frequency {
+            case .daily:
+                return duration >= 86_400
+            case .weekly:
+                return duration >= 604_800
+            case .oneOff:
+                return true
+            }
+        }
+        return true
+        
         
     }
     
