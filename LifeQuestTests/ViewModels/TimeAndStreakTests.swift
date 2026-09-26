@@ -6,11 +6,17 @@
 //
 
 import Testing
+import Foundation
+@testable import LifeQuest
 
 struct TimeAndStreakTests {
 
-    @Test func <#test function name#>() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+    let fakeClock: FakeClock
+    let sut: QuestViewModel
+    
+    init(){
+        fakeClock = FakeClock(currentDate: Date.testEpoch)
+        sut = QuestViewModel(clock: fakeClock)
     }
 
 }
