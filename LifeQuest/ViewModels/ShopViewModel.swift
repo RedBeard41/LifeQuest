@@ -14,13 +14,11 @@ class ShopViewModel: ObservableObject {
     
     func createReward(name: String, goldCost: Int) {
         var goldCost = goldCost
-        if goldCost < 0 { goldCost = 0 }
-        if !availableRewards.contains(where: { $0.title == name })
-        {
+        goldCost = max(0, goldCost)
+        if !availableRewards.contains(where: { $0.title == name }) {
             let newReward = Reward(title: name, goldCost: goldCost)
-            availableRewards.append(newReward)
+                    availableRewards.append(newReward)
         }
-            
         
     }
     
