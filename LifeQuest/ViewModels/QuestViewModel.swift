@@ -97,7 +97,10 @@ class QuestViewModel: ObservableObject {
             if let start = activeQuests[index].startDate,
                 start <= self.clock.now {
                 activeQuests[index].status = .active
-                
+            }
+            if let end = activeQuests[index].endDate,
+               end < self.clock.now {
+                activeQuests[index].status = .expired
             }
         }
     }
