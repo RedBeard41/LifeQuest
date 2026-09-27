@@ -19,66 +19,51 @@ class QuestViewModel: ObservableObject {
     
     
     func createNewQuest(title: String, categories: [StatCategory], difficulty: Double, frequency: QuestFrequency, startDate: Date? = nil, endDate: Date? = nil){
-        if !activeQuests.contains(where: { $0.title == title }) {
-            let difficulty = clampDifficulty(difficulty)
-            
-            let baseXP = 100
-            let earnedXP: Int = calculateDynamicXP(difficulty: difficulty, frequency: frequency, baseXP: baseXP)
-            let earnedGold: Int = Int(earnedXP/10)
-            let statPool = earnedXP / 100
-            let earnedStat: Int = categories.isEmpty ? 0 : max((statPool/categories.count), 1)
-            let status = calculateQuestStatus(startDate: startDate)
-            let quest = Quest(title: title, categories: categories, difficultyMultiplier: difficulty, frequency: frequency, status: status, earnedXP: earnedXP, earnedGold: earnedGold, earnedStat: earnedStat)
-            activeQuests.append(quest)
-           _ = updateQuestDates(questID: quest.id, startDate: startDate, endDate: endDate)
+        guard !activeQuests.contains(where: { $0.title == title }) else {return}
+        
+        guard let dates = resolveAndValidateDates(frequency: frequency, proposedStart: startDate, proposedEnd: endDate) else {
+            return
         }
         
-    }
-    
-    func determineStreakState(frequency: QuestFrequency, start: Date?, end: Date?, currentStreak: Int?) -> Int?{
+        let difficulty = clampDifficulty(difficulty)
+        let baseXP = 100
+        let earnedXP: Int = calculateDynamicXP(difficulty: difficulty, frequency: frequency, baseXP: baseXP)
+        let earnedGold: Int = Int(earnedXP/10)
+        let statPool = earnedXP / 100
+        let earnedStat: Int = categories.isEmpty ? 0 : max((statPool/categories.count), 1)
+        let initialStatus = calculateQuestStatus(startDate: startDate)
+        let initialStreak = determineStreakState(frequency: frequency, start: dates.start, end: dates.end, currentStreak: nil)
         
-        if frequency != .oneOff && (start != nil || end != nil) {
-             return currentStreak ?? 0
-        }
-        else {
-            return nil
-        }
-    }
-    
-    func calculateQuestStatus(startDate: Date?) -> QuestStatus {
-        if let startDate = startDate, self.clock.now < startDate {
-            return .upcoming
-        }
-        return .active
-        
-        
-        
-    }
-    
-    func updateQuestDates(questID: UUID, startDate: Date? = nil, endDate: Date? = nil) -> Bool{
-        guard let index = activeQuests.firstIndex(where: { $0.id == questID }) else { return false}
-        let quest = activeQuests[index]
-        
-        var proposedStart = startDate ?? quest.startDate
-        let proposedEnd = endDate ?? quest.endDate
-        
-        if proposedStart == nil && proposedEnd != nil {
-            proposedStart = self.clock.now
-        }
-        
-        
-        guard validateQuestDates(frequency: quest.frequency, start: proposedStart, end: proposedEnd, now: self.clock.now)
-        else { return false }
-        
-        activeQuests[index].startDate = proposedStart
-        activeQuests[index].endDate = proposedEnd
-        
-        activeQuests[index].status = calculateQuestStatus(startDate: proposedStart)
-        activeQuests[index].streak = determineStreakState(frequency: quest.frequency, start: proposedStart, end: proposedEnd, currentStreak: quest.streak
+        let quest = Quest(
+            title: title,
+            categories: categories,
+            difficultyMultiplier: difficulty,
+            frequency: frequency,
+            status: initialStatus,
+            earnedXP: earnedXP,
+            earnedGold: earnedGold,
+            earnedStat: earnedStat,
+            startDate: dates.start,
+            endDate: dates.end,
+            streak: initialStreak
         )
         
+        activeQuests.append(quest)
         
-        return true
+    }
+    
+    private func resolveAndValidateDates(frequency: QuestFrequency, proposedStart: Date?, proposedEnd: Date?) -> (start: Date?, end: Date?)? {
+        
+        var start = proposedStart
+        if start == nil && proposedEnd != nil {
+            start = self.clock.now
+        }
+        
+        guard validateQuestDates(frequency: frequency, start: start, end: proposedEnd, now: self.clock.now) else {
+            return nil
+        }
+        
+        return (start, proposedEnd)
         
     }
     
@@ -102,8 +87,50 @@ class QuestViewModel: ObservableObject {
         }
         return true
         
+    }
+    
+    func determineStreakState(frequency: QuestFrequency, start: Date?, end: Date?, currentStreak: Int?) -> Int?{
+        
+        if frequency != .oneOff && (start != nil || end != nil) {
+             return currentStreak ?? 0
+        }
+        else {
+            return nil
+        }
+    }
+    
+    func calculateQuestStatus(startDate: Date?) -> QuestStatus {
+        if let startDate = startDate, self.clock.now < startDate {
+            return .upcoming
+        }
+        return .active
         
     }
+    
+    
+    func updateQuestDates(questID: UUID, startDate: Date? = nil, endDate: Date? = nil) -> Bool{
+        guard let index = activeQuests.firstIndex(where: { $0.id == questID }) else { return false}
+        let quest = activeQuests[index]
+        
+        var proposedStart = startDate ?? quest.startDate
+        let proposedEnd = endDate ?? quest.endDate
+        
+        
+        guard let validDates = resolveAndValidateDates(frequency: quest.frequency, proposedStart: proposedStart, proposedEnd: proposedEnd) else {
+            return false
+        }
+        
+        activeQuests[index].startDate = validDates.start
+        activeQuests[index].endDate = validDates.end
+        
+        activeQuests[index].status = calculateQuestStatus(startDate: validDates.start)
+        activeQuests[index].streak = determineStreakState(frequency: quest.frequency, start: validDates.start, end: validDates.end, currentStreak: quest.streak
+        )
+        
+        return true
+        
+    }
+    
     
     func evaluateTimePassage(){
         for index in activeQuests.indices {
