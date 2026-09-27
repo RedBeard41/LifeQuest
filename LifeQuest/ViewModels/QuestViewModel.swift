@@ -35,6 +35,16 @@ class QuestViewModel: ObservableObject {
         
     }
     
+    func determineStreakState(frequency: QuestFrequency, start: Date?, end: Date?, currentStreak: Int?) -> Int?{
+        
+        if frequency != .oneOff && (start != nil || end != nil) {
+             return currentStreak ?? 0
+        }
+        else {
+            return nil
+        }
+    }
+    
     func calculateQuestStatus(startDate: Date?) -> QuestStatus {
         if let startDate = startDate, self.clock.now < startDate {
             return .upcoming
@@ -64,6 +74,9 @@ class QuestViewModel: ObservableObject {
         activeQuests[index].endDate = proposedEnd
         
         activeQuests[index].status = calculateQuestStatus(startDate: proposedStart)
+        activeQuests[index].streak = determineStreakState(frequency: quest.frequency, start: proposedStart, end: proposedEnd, currentStreak: quest.streak
+        )
+        
         
         return true
         
