@@ -134,13 +134,52 @@ class QuestViewModel: ObservableObject {
     
     func evaluateTimePassage(){
         for index in activeQuests.indices {
-            if let start = activeQuests[index].startDate,
-                start <= self.clock.now {
-                activeQuests[index].status = .active
-            }
-            if let end = activeQuests[index].endDate,
+            let quest = activeQuests[index]
+            if let end = quest.endDate,
                end < self.clock.now {
                 activeQuests[index].status = .expired
+                continue
+            }
+            
+            if let start = quest.startDate,
+               start <= self.clock.now, quest.status == .upcoming {
+                activeQuests[index].status = .active
+            }
+            
+            if quest.status == .active, quest.frequency != .oneOff,
+               let start = quest.startDate,
+               let currentStreak = quest.streak {
+                
+                let duration: TimeInterval = switch quest.frequency {
+                case .daily: 86_400
+                case .weekly: 604_800
+                case.oneOff: 0
+                }
+                
+                let timeSinceStart = self.clock.now.timeIntervalSince(start)
+                
+                if timeSinceStart >= duration {
+                    let missedCycles = Int(timeSinceStart / duration)
+                    
+                    var newStreak = currentStreak
+                    if currentStreak > 0 {
+                        newStreak = -(missedCycles - 1)
+                    }
+                    else{
+                        newStreak -= missedCycles
+                    }
+                    
+                    
+                    activeQuests[index].streak = newStreak
+                    
+                    let timeShift = duration * Double(missedCycles)
+                    activeQuests[index].startDate = start.addingTimeInterval(timeShift)
+                    
+                    if newStreak <= -10 {
+                        activeQuests[index].status = .abandoned
+                    }
+                    
+                }
             }
         }
     }
