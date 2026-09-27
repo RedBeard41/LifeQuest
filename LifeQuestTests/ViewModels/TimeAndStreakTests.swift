@@ -169,5 +169,23 @@ struct TimeAndStreakTests {
         #expect(newQuest.startDate == expectedNewStartDate)
         
     }
+    
+    @Test("Miss a cycle streak drops to zero")
+    func testEvaluateTimePassage_MissOneCycleResetsPositiveStreakToZero() {
+        sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 2.0, frequency: .daily, startDate: Date.testDate(dayOffset: 0))
+        let index = sut.activeQuests.startIndex
+        sut.activeQuests[index].streak = 5
+        
+        fakeClock.now = Date.testDate(dayOffset: 1, hourOffset: 1)
+        
+        sut.evaluateTimePassage()
+            
+        #expect(sut.activeQuests[index].streak == 0)
+        
+    
+        
+        
+        
+    }
 
 }
