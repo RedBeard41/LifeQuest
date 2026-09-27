@@ -119,14 +119,16 @@ class QuestViewModel: ObservableObject {
     }
     
     func completeQuest(questID: UUID) ->Quest?{
-        let quest = activeQuests.first(where: { $0.id == questID })
-        if var quest, quest.status == .active {
-            quest.status = .completed
-            activeQuests.removeAll(where: { $0.id == questID })
-            return quest
+        guard let index = activeQuests.firstIndex(where: {$0.id == questID}),
+              activeQuests[index].status == .active else {
+            return nil
         }
-        return nil
+        
+        var completedQuest = activeQuests.remove(at: index)
+        completedQuest.status = .completed
+        return completedQuest
     }
+    
     private func clampDifficulty(_ difficulty: Double) -> Double {
         return min(max(difficulty, 1.0), 5.0)
     }
