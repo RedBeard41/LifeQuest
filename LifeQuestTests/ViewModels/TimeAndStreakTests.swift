@@ -133,5 +133,19 @@ struct TimeAndStreakTests {
         
     }
     
+    @Test("Streak activates with a date provided", arguments: [
+        (QuestFrequency.daily, nil, nil, nil),
+        (QuestFrequency.daily, Date.testDate(dayOffset: 0), nil, 0),
+        (QuestFrequency.daily, nil, Date.testDate(dayOffset: 5), 0),
+        (QuestFrequency.oneOff, Date.testDate(dayOffset: 0), Date.testDate(dayOffset: 5), nil)
+    ])
+    func testStreak_ActivatesIfAnyDateProvided(frequency: QuestFrequency, startDate: Date?, endDate: Date?, expectedStreak: Int?) {
+        sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 2.0, frequency: frequency)
+        let quest = sut.activeQuests.first!
+        _ = sut.updateQuestDates(questID: quest.id, startDate: startDate, endDate: endDate)
+        let updatedQuest = sut.activeQuests.first(where: { $0.id == quest.id })!
+        #expect(updatedQuest.streak == expectedStreak)
+    }
+    
 
 }
