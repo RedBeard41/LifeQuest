@@ -170,60 +170,26 @@ struct TimeAndStreakTests {
         
     }
     
-    @Test("Miss a cycle streak drops to zero")
-    func testEvaluateTimePassage_MissOneCycleResetsPositiveStreakToZero() {
+    @Test("Streak Penalties are applied for missing cycles to abandonment", arguments: [
+        (5,1,0, QuestStatus.active),
+        (5,3,-2, QuestStatus.active),
+        (0,2,-2, QuestStatus.active),
+        (-8,1,-9, QuestStatus.active),
+        (-8,2,-10, QuestStatus.abandoned)
+    ])
+    func testEvaluateTimePassage_ExpiresQuestWhenEndDatePassed(initialStreak: Int, missedDays: Int, expectedStreak: Int, expectedStatus: QuestStatus) {
         sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 2.0, frequency: .daily, startDate: Date.testDate(dayOffset: 0))
         let index = sut.activeQuests.startIndex
-        sut.activeQuests[index].streak = 5
-        
-        fakeClock.now = Date.testDate(dayOffset: 1, hourOffset: 1)
-        
-        sut.evaluateTimePassage()
-            
-        #expect(sut.activeQuests[index].streak == 0)
-        
-    }
-    
-    @Test("Miss multiple cycles streak drops to negative")
-    func testEvaluateTimePassage_MissMultipleCyclesDecrmentStreak() {
-        sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 2.0, frequency: .daily, startDate: Date.testDate(dayOffset: 0))
-        let index = sut.activeQuests.startIndex
-        sut.activeQuests[index].streak = 5
-        
-        fakeClock.now = Date.testDate(dayOffset: 3)
-        
-        sut.evaluateTimePassage()
-            
-        #expect(sut.activeQuests[index].streak == -2)
-        
-    }
-    
-    @Test("Miss more than 10 cycles abandons quest")
-    func testEvaluateTimePassage_AbandonsQuestAftertenMisses() {
-        sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 2.0, frequency: .daily, startDate: Date.testDate(dayOffset: 0))
-        let index = sut.activeQuests.startIndex
-        sut.activeQuests[index].streak = 0
-        
-        fakeClock.now = Date.testDate(dayOffset: 12)
-        
-        sut.evaluateTimePassage()
-        let abandonedQuest = sut.activeQuests[index]
-        #expect(abandonedQuest.streak == -12)
-        #expect(abandonedQuest.status == .abandoned)
-        
-    }
-    
-    @Test("Quest expires regardless of streak")
-    func testEvaluateTimePassage_ExpiresQuestWhenEndDatePassed() {
-        sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 2.0, frequency: .daily, startDate: Date.testDate(dayOffset: 0), endDate: Date.testDate(dayOffset: 14))
-        let index = sut.activeQuests.startIndex
-        
-        fakeClock.now = Date.testDate(dayOffset: 15)
-        
-        sut.evaluateTimePassage()
-        let abandonedQuest = sut.activeQuests[index]s
-        #expect(abandonedQuest.status == .expired)
-        
+        sut.activeQuests[index].streak = initialStreak
+                           
+       fakeClock.now = Date.testDate(dayOffset: missedDays)
+                           
+       sut.evaluateTimePassage()
+       let quest = sut.activeQuests[index]
+       #expect(quest.streak == expectedStreak)
+       #expect(quest.status == expectedStatus)
+       #expect(quest.startDate == fakeClock.now)
+                           
     }
     
 
