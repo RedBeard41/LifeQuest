@@ -149,7 +149,7 @@ struct TimeAndStreakTests {
     @Test("Completing a reoccuring quest returns a completed and starts a new quest", arguments: [
         (QuestFrequency.daily, Date.testDate(dayOffset: 0), QuestStatus.completed, 1, Date.testDate(dayOffset: 1)),
         (QuestFrequency.weekly, Date.testDate(dayOffset: 0), QuestStatus.completed, 1, Date.testDate(dayOffset: 7)),
-        (QuestFrequency.oneOff, Date.testDate(dayOffset: 0), QuestStatus.completed, 1, nil)
+        (QuestFrequency.oneOff, Date.testDate(dayOffset: 0), QuestStatus.completed, 0, nil)
     ])
     func testCompleteQuest_SpawnsNewCycleAndUpdatesStatuses(
         frequency: QuestFrequency,
@@ -162,13 +162,11 @@ struct TimeAndStreakTests {
         let initialQuest = sut.activeQuests.first!
         let completedQuest = sut.completeQuest(questID: initialQuest.id)
         
-//        let newQuest = sut.activeQuests.first!
+        let newQuest = sut.activeQuests.first!
         
         #expect(completedQuest?.status == expectedFinalStatus)
         #expect(sut.activeQuests.count == expectedActiveQuests)
-//        #expect(newQuest.startDate == expectedNewStartDate)
-        
-        
+        #expect(newQuest.startDate == expectedNewStartDate)
         
     }
 

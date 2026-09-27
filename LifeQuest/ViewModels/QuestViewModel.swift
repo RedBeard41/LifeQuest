@@ -151,6 +151,35 @@ class QuestViewModel: ObservableObject {
             return nil
         }
         
+        let oldQuest = activeQuests[index]
+        
+        if oldQuest.frequency != .oneOff, let oldStart = oldQuest.startDate {
+            let timeShift: TimeInterval = oldQuest.frequency == .daily ? 86_400 : 604_800
+            let shiftStart = oldStart.addingTimeInterval(timeShift)
+            let continuedEnd = oldQuest.endDate
+            
+            if let validated = resolveAndValidateDates(frequency: oldQuest.frequency, proposedStart: shiftStart, proposedEnd: continuedEnd){
+                
+                let newStatus = calculateQuestStatus(startDate: validated.start)
+                let inheritedStreak = (oldQuest.streak ?? 0) + 1
+                
+                let spawnedQuest = Quest(
+                    title: oldQuest.title,
+                    categories: oldQuest.categories,
+                    difficultyMultiplier: oldQuest.difficultyMultiplier,
+                    frequency: oldQuest.frequency,
+                    status: newStatus,
+                    earnedXP: oldQuest.earnedXP,
+                    earnedGold: oldQuest.earnedGold,
+                    earnedStat: oldQuest.earnedStat,
+                    startDate: validated.start,
+                    endDate: validated.end,
+                    streak: inheritedStreak
+                )
+                activeQuests.append(spawnedQuest)
+            }
+        }
+ 
         var completedQuest = activeQuests.remove(at: index)
         completedQuest.status = .completed
         return completedQuest
