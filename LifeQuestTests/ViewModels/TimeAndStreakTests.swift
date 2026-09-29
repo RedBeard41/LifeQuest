@@ -238,10 +238,10 @@ struct TimeAndStreakTests {
     ) {
         sut.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 1.0, frequency: .daily, startDate: Date.testDate(dayOffset: 0),endDate: nil)
         let index = sut.activeQuests.startIndex
-        var quest = sut.activeQuests[index]
-        quest.streak = initialStreak
+        sut.activeQuests[index].streak = initialStreak
         
-       let completedQuest = sut.completeQuest(questID: quest.id)!
+        
+        let completedQuest = sut.completeQuest(questID: sut.activeQuests[index].id)!
         
         #expect(completedQuest.earnedXP == expectedXP)
         #expect(completedQuest.earnedGold == expectedGold)
