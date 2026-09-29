@@ -133,6 +133,8 @@ class QuestViewModel: ObservableObject {
     
     
     func evaluateTimePassage() -> Int {
+        var totalXPDrain = 0
+        
         for index in activeQuests.indices {
             let quest = activeQuests[index]
             if let end = quest.endDate,
@@ -146,7 +148,7 @@ class QuestViewModel: ObservableObject {
                 activeQuests[index].status = .active
             }
             
-            if quest.status == .active, quest.frequency != .oneOff,
+            if quest.status == .active || quest.status == .abandoned, quest.frequency != .oneOff,
                let start = quest.startDate,
                let currentStreak = quest.streak {
                 
@@ -162,11 +164,20 @@ class QuestViewModel: ObservableObject {
                     let missedCycles = Int(timeSinceStart / duration)
                     
                     var newStreak = currentStreak
-                    if currentStreak > 0 {
-                        newStreak = -(missedCycles - 1)
-                    }
-                    else{
-                        newStreak -= missedCycles
+                    
+                    for _ in 0..<missedCycles {
+                        if newStreak > 0 {
+                            newStreak = 0
+                        } else {
+                            newStreak -= 1
+                        }
+                        
+                        
+                        if newStreak < 0 {
+                            let penaltyMultiplier = min(Double(abs(newStreak)) * 0.20, 2.0)
+                            let cyclePenalty = Int(Double(quest.earnedXP) * penaltyMultiplier)
+                            totalXPDrain += cyclePenalty
+                        }
                     }
                     
                     
@@ -179,13 +190,10 @@ class QuestViewModel: ObservableObject {
                         activeQuests[index].status = .abandoned
                     }
                     
-                    
-                    
                 }
             }
         }
-        
-        return 0
+        return totalXPDrain
     }
     
     func completeQuest(questID: UUID) ->Quest?{
