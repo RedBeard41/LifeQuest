@@ -108,7 +108,7 @@ struct TimeAndStreakTests {
         let quest = sut.activeQuests.first!
         _ = sut.updateQuestDates(questID: quest.id, startDate: Date.testDate(dayOffset: 1))
         fakeClock.now = currentDate
-        sut.evaluateTimePassage()
+        _ = sut.evaluateTimePassage()
         
         let updateQuest = sut.activeQuests.first(where: { $0.id == quest.id })!
         #expect(updateQuest.status == expectedStatus)
@@ -126,7 +126,7 @@ struct TimeAndStreakTests {
         let quest = sut.activeQuests.first!
         _ = sut.updateQuestDates(questID: quest.id, startDate: startDate, endDate: endDate)
         fakeClock.now = Date.testDate(dayOffset: 30)
-        sut.evaluateTimePassage()
+        _ = sut.evaluateTimePassage()
         let updateQuest = sut.activeQuests.first(where: { $0.id == quest.id })!
         #expect(updateQuest.status == expectedStatus)
         
@@ -184,7 +184,7 @@ struct TimeAndStreakTests {
                            
        fakeClock.now = Date.testDate(dayOffset: missedDays)
                            
-       sut.evaluateTimePassage()
+       _ = sut.evaluateTimePassage()
        let quest = sut.activeQuests[index]
        #expect(quest.streak == expectedStreak)
        #expect(quest.status == expectedStatus)
