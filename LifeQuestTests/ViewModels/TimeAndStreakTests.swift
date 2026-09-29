@@ -250,5 +250,32 @@ struct TimeAndStreakTests {
         
     }
     
+    @Test("Evaluate time passage calculates cumulative XP drain", arguments: [
+        (0, 1, 30),
+        (-1, 2, 150),
+        (-10, 1, 300),
+        (-10, 3, 900)
+    ])
+    func testEvaluateTimePassage_CalculatesXPDrainForMissedCycles(
+        initialStreak: Int,
+        missedDays: Int,
+        expectedDrain: Int
+    ) {
+       
+        sut.createNewQuest(title: "Penalty Test", categories: [.strength], difficulty: 1.0, frequency: .daily, startDate: Date.testEpoch)
+        
+        sut.activeQuests[0].streak = initialStreak
+        
+        if initialStreak <= -10 {
+            sut.activeQuests[0].status = .abandoned
+        }
+        
+        fakeClock.now = Date.testDate(dayOffset: missedDays)
+        let totalDrain = sut.evaluateTimePassage()
+        
+        // 3. Assert
+        #expect(totalDrain == expectedDrain)
+    }
+    
 
 }

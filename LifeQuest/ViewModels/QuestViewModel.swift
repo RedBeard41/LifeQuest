@@ -132,7 +132,7 @@ class QuestViewModel: ObservableObject {
     }
     
     
-    func evaluateTimePassage(){
+    func evaluateTimePassage() -> Int {
         for index in activeQuests.indices {
             let quest = activeQuests[index]
             if let end = quest.endDate,
@@ -179,9 +179,13 @@ class QuestViewModel: ObservableObject {
                         activeQuests[index].status = .abandoned
                     }
                     
+                    
+                    
                 }
             }
         }
+        
+        return 0
     }
     
     func completeQuest(questID: UUID) ->Quest?{
