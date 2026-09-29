@@ -225,7 +225,15 @@ class QuestViewModel: ObservableObject {
     }
     
     func abandonQuest(questID: UUID) ->Quest?{
-        return nil
+        guard let index = activeQuests.firstIndex(where: {$0.id == questID}) else {
+            return nil
+        }
+        
+        var archivedQuest = activeQuests.remove(at: index)
+        archivedQuest.status = .abandoned
+        return archivedQuest
+        
+        
     }
     
     private func clampDifficulty(_ difficulty: Double) -> Double {
