@@ -224,6 +224,10 @@ class QuestViewModel: ObservableObject {
         return completedQuest
     }
     
+    func abandonQuest(questID: UUID) ->Quest?{
+        return nil
+    }
+    
     private func clampDifficulty(_ difficulty: Double) -> Double {
         return min(max(difficulty, 1.0), 5.0)
     }
