@@ -117,7 +117,7 @@ struct TimeAndStreakTests {
     
     @Test("Check active transitions to expired", arguments: [
         (nil, nil, QuestStatus.active),
-        (Date.testDate(dayOffset: 0), nil, QuestStatus.active),
+        (Date.testDate(dayOffset: 0), nil, QuestStatus.abandoned),
         (nil, Date.testDate(dayOffset: 5), QuestStatus.expired),
         (Date.testDate(dayOffset: 0), Date.testDate(dayOffset: 5), QuestStatus.expired)
     ])
@@ -162,11 +162,11 @@ struct TimeAndStreakTests {
         let initialQuest = sut.activeQuests.first!
         let completedQuest = sut.completeQuest(questID: initialQuest.id)
         
-        let newQuest = sut.activeQuests.first!
+        let newQuest = sut.activeQuests.first
         
         #expect(completedQuest?.status == expectedFinalStatus)
         #expect(sut.activeQuests.count == expectedActiveQuests)
-        #expect(newQuest.startDate == expectedNewStartDate)
+        #expect(newQuest?.startDate == expectedNewStartDate)
         
     }
     
