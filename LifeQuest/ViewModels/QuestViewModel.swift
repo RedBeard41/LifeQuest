@@ -47,7 +47,11 @@ class QuestViewModel: ObservableObject {
                switch httpResponse.statusCode {
                case 200...299:
                 //TODO: handle successful sync state
-                   
+                   for index in activeQuests.indices {
+                       if activeQuests[index].syncStatus == .pending {
+                           activeQuests[index].syncStatus = .synced
+                       }
+                   }
                    break
                case 400...499:
                    //TODO: Handle client errors
