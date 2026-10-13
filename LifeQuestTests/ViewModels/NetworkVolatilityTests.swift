@@ -60,5 +60,19 @@ struct NetworkVolatilityTests {
         #expect(sut.activeQuests.first?.syncStatus == SyncStatus.synced)
         }
     
+    @Test("Maintains sync status as pending with Network Timeout")
+    func testSync_NetworkTimeout_MaintainsPendingStatus() async {
+        MockURLProtocol.requestHandler = { request in
+            throw URLError(.timedOut)
+            
+        }
+        sut.createNewQuest(title: "Test Quests", categories: [.strength], difficulty: 2.0, frequency: .oneOff)
+        
+        await sut.syncPendingQuests()
+        #expect(sut.activeQuests.first?.syncStatus == SyncStatus.pending)
+        }
+    
+    
+    
 
 }
