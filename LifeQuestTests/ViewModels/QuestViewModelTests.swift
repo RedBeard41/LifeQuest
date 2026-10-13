@@ -8,6 +8,7 @@
 import Testing
 @testable import LifeQuest
 
+@MainActor
 struct QuestViewModelTests {
 
     @Test("Created quest gets added to Active list")

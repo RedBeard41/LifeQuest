@@ -8,13 +8,62 @@
 import Foundation
 import Combine
 
+@MainActor
 class QuestViewModel: ObservableObject {
+    
     
     @Published var activeQuests: [Quest] = []
     let clock: TimeProvider
+    let session: URLSession
     
-    init(clock: TimeProvider = SystemClock()){
+    
+    init(clock: TimeProvider, session: URLSession){
         self.clock = clock
+        self.session = session
+        
+    }
+    
+    convenience init() {
+        self.init(clock: SystemClock(), session: URLSession.shared)
+    }
+    
+    convenience init (clock: TimeProvider) {
+        self.init(clock: clock, session: URLSession.shared)
+        
+    }
+    
+    func syncPendingQuests() async{
+        guard let url = URL(string: "https://api.lifequest.com/sync")else {
+            return
+        }
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        
+        do {
+            let(_, response) = try await session.data(for: request)
+            
+            if let httpResponse = response as? HTTPURLResponse {
+               switch httpResponse.statusCode {
+               case 200...299:
+                //TODO: handle successful sync state
+                   
+                   break
+               case 400...499:
+                   //TODO: Handle client errors
+                   break
+               case 500...599:
+                   //TODO: Handle server errors
+                   break
+               default:
+                   //TODO: Handle unknown status code
+                   break
+                }
+                    
+                }
+        } catch {
+//            TODO: Handle network failures (timeout/no wifi) state
+        }
     }
     
     
@@ -45,7 +94,8 @@ class QuestViewModel: ObservableObject {
             earnedStat: earnedStat,
             startDate: dates.start,
             endDate: dates.end,
-            streak: initialStreak
+            streak: initialStreak,
+            syncStatus: .pending
         )
         
         activeQuests.append(quest)
@@ -225,7 +275,8 @@ class QuestViewModel: ObservableObject {
                     earnedStat: oldQuest.earnedStat,
                     startDate: validated.start,
                     endDate: validated.end,
-                    streak: inheritedStreak
+                    streak: inheritedStreak,
+                    syncStatus: .pending
                 )
                 activeQuests.append(spawnedQuest)
             }
@@ -280,7 +331,8 @@ class QuestViewModel: ObservableObject {
                 earnedStat: oldQuest.earnedStat,
                 startDate: validated.start,
                 endDate: validated.end,
-                streak: initialStreak
+                streak: initialStreak,
+                syncStatus: .pending
             )
             activeQuests.append(recommittedQuest)
         }

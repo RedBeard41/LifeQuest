@@ -9,6 +9,7 @@ import Testing
 import Foundation
 @testable import LifeQuest
 
+@MainActor
 struct TimeAndStreakTests {
 
     let fakeClock: FakeClock

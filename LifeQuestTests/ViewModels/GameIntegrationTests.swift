@@ -8,6 +8,7 @@
 import Testing
 @testable import LifeQuest
 
+@MainActor
 struct GameIntegrationTests {
 
     @Test("Integrate quest completion with Character's XP, Gold, and stats", arguments:

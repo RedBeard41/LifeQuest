@@ -10,6 +10,11 @@ import Foundation
 enum QuestStatus: String, Equatable, Sendable {
     case active, completed, expired, abandoned, upcoming
 }
+
+enum SyncStatus: Equatable, Sendable {
+    case synced
+    case pending
+}
 struct Quest: Identifiable, Equatable, Sendable {
     let id = UUID()
     var title: String
@@ -26,4 +31,6 @@ struct Quest: Identifiable, Equatable, Sendable {
     var startDate: Date? = nil
     var endDate: Date? = nil
     var streak: Int? = nil
+    
+    var syncStatus: SyncStatus = .pending
 }
