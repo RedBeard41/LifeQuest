@@ -43,6 +43,22 @@ struct NetworkVolatilityTests {
         #expect(sut.activeQuests.first?.syncStatus == SyncStatus.pending)
         }
     
+    @Test("Updates Sync status to synced after successfull sync")
+    func testSync_Returns200_UpdatesStatusToSynced() async {
+        MockURLProtocol.requestHandler = { request in
+            let response = HTTPURLResponse(
+                url: request.url!,
+                statusCode: 200,
+                httpVersion: nil,
+                headerFields: nil)!
+            return (response, nil)
+            
+        }
+        sut.createNewQuest(title: "Test Quests", categories: [.strength], difficulty: 2.0, frequency: .oneOff)
+        
+        await sut.syncPendingQuests()
+        #expect(sut.activeQuests.first?.syncStatus == SyncStatus.synced)
+        }
     
 
 }
