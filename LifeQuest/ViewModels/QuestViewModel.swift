@@ -16,20 +16,41 @@ class QuestViewModel: ObservableObject {
     let clock: TimeProvider
     let session: URLSession
     
+    private let persistenceManager = LocalPersistenceManager()
+    private let saveURL: URL
     
-    init(clock: TimeProvider, session: URLSession){
+    
+    init(clock: TimeProvider, session: URLSession, saveURL: URL? = nil){
         self.clock = clock
         self.session = session
+        
+        if let customURL = saveURL {
+            self.saveURL = customURL
+        } else{
+            self.saveURL = LocalPersistenceManager.documentsURL(for: "quests.json")
+        }
         
     }
     
     convenience init() {
-        self.init(clock: SystemClock(), session: URLSession.shared)
+        self.init(clock: SystemClock(), session: URLSession.shared, saveURL: nil)
     }
     
     convenience init (clock: TimeProvider) {
-        self.init(clock: clock, session: URLSession.shared)
+        self.init(clock: clock, session: URLSession.shared, saveURL: nil)
         
+    }
+    
+    convenience init (saveURL: URL){
+        self.init(clock: SystemClock(), session: URLSession.shared, saveURL: saveURL)
+    }
+    
+    func saveData(){
+        print("SaveData() called but not yet implemented")
+    }
+    
+    func loadData(){
+        print("loadData() called but not yet implemented")
     }
     
     func syncPendingQuests() async{

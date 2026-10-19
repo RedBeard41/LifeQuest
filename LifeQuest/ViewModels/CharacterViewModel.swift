@@ -10,9 +10,29 @@ import Combine
 
 class CharacterViewModel: ObservableObject {
     
-    @Published var character = Character()
+    @Published var character: Character
     let xpThreshold: Int = 1000
     
+    private let persistenceManager = LocalPersistenceManager()
+    private let saveURL: URL
+    
+    init(saveURL: URL? = nil){
+        if let customURL = saveURL {
+            self.saveURL = customURL
+        } else {
+            self.saveURL = LocalPersistenceManager.documentsURL(for: "character.json")
+        }
+        
+        self.character = Character()
+    }
+    
+    func saveData(){
+        print("Character saveData() called but not yet implemented")
+    }
+    
+    func loadData(){
+        print("Character loadData() called but not yet implemented")
+    }
 
     func gainXp(amount: Int) {
         var amount = amount
