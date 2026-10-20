@@ -10,7 +10,7 @@ import Combine
 
 class ShopViewModel: ObservableObject {
     
-    @Published var availableRewards: [Reward] = []
+    @Published var availableRewards: [Reward]
     
     private let persistenceManager = LocalPersistenceManager()
     private let saveURL: URL
@@ -22,14 +22,26 @@ class ShopViewModel: ObservableObject {
             self.saveURL = LocalPersistenceManager.documentsURL(for: "rewards.json")
         }
         
+        availableRewards = []
+        
+        loadData()
+        
     }
     
     func saveData(){
-        print("Shop saveData() called but not yet implemented")
+        do {
+            try persistenceManager.save(availableRewards, to: saveURL)
+        } catch {
+            print("Failed to save rewards: \(error.localizedDescription)")
+        }
     }
     
     func loadData(){
-        print("Shop loadData() called but not yet implemented")
+        do {
+            availableRewards = try persistenceManager.load(from: saveURL)
+        } catch {
+            print("Failed to load rewards, starting with empty board: \(error.localizedDescription)")
+        }
     }
     
     func createReward(name: String, goldCost: Int) {
