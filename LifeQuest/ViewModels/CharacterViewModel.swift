@@ -23,15 +23,25 @@ class CharacterViewModel: ObservableObject {
             self.saveURL = LocalPersistenceManager.documentsURL(for: "character.json")
         }
         
-        self.character = Character()
+        character = Character()
+        
+        loadData()
     }
     
     func saveData(){
-        print("Character saveData() called but not yet implemented")
+        do {
+            try persistenceManager.save(character, to: saveURL)
+        } catch {
+            print("Failed to save character data \(error.localizedDescription)")
+        }
     }
     
     func loadData(){
-        print("Character loadData() called but not yet implemented")
+        do {
+            character = try persistenceManager.load(from: saveURL)
+        } catch {
+            print("No character data found, starting with default")
+        }
     }
 
     func gainXp(amount: Int) {
