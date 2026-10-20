@@ -7,14 +7,14 @@
 
 import Foundation
 struct Character: Codable, Equatable, Sendable {
-    var level: Int = 1
-    var currentXp: Int = 0
-    var gold: Int = 0
+    var level: Int
+    var currentXp: Int
+    var gold: Int
     
-    var intelligence: Int = 0
-    var strength: Int = 0
-    var charisma: Int = 0
-    var focus: Int = 0
+    var intelligence: Int
+    var strength: Int
+    var charisma: Int
+    var focus: Int
     
     init(level: Int = 1,
          currentXp: Int = 0,
