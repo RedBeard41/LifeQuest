@@ -10,12 +10,17 @@ import Foundation
 
 @testable import LifeQuest
 
+@MainActor
 struct PersistenceTests {
     
     let manager: LocalPersistenceManager
+    let fakeClock: FakeClock
+    let mockSession: URLSession
     
     init(){
         self.manager = LocalPersistenceManager()
+        self.fakeClock = FakeClock(currentDate: Date.testEpoch)
+        self.mockSession = URLSession.shared
         
     }
 
@@ -39,5 +44,41 @@ struct PersistenceTests {
         #expect(loadedPayload == payload)
         
     }
+    
+    @Test("Test that Quest View Model saves and restores Quests")
+    func testQuestViewModel_SavesAndRestoresState() async throws {
+        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        
+        defer {
+            try? FileManager.default.removeItem(at: tempURL)
+        }
+        
+        let questViewModelA = QuestViewModel(
+            clock: fakeClock,
+            session: mockSession,
+            saveURL: tempURL
+            )
+        questViewModelA.activeQuests.removeAll()
+        
+        questViewModelA.createNewQuest(title: "Test", categories: [.strength], difficulty: 2.0, frequency: .daily)
+       questViewModelA.saveData()
+        
+        let questViewModelB = QuestViewModel(
+            clock: fakeClock,
+            session: mockSession,
+            saveURL: tempURL
+        )
+        
+        
+        #expect(questViewModelA.activeQuests.count == 1)
+        #expect(questViewModelB.activeQuests.first?.title == "Test")
+            
+        
+        
+       
+        
+    }
+    
+    
 
 }
