@@ -30,6 +30,8 @@ class QuestViewModel: ObservableObject {
             self.saveURL = LocalPersistenceManager.documentsURL(for: "quests.json")
         }
         
+        loadData()
+        
     }
     
     convenience init() {
@@ -42,15 +44,26 @@ class QuestViewModel: ObservableObject {
     }
     
     convenience init (saveURL: URL){
+        
         self.init(clock: SystemClock(), session: URLSession.shared, saveURL: saveURL)
     }
     
-    func saveData(){
-        print("SaveData() called but not yet implemented")
+    func saveData() {
+        do{
+            
+            try persistenceManager.save(activeQuests, to: self.saveURL)
+        } catch {
+            print("Error saving quests: \(error.localizedDescription)")
+        }
     }
     
     func loadData(){
-        print("loadData() called but not yet implemented")
+        do{
+            
+            activeQuests = try persistenceManager.load(from: saveURL)
+        } catch{
+            print("No saved quests found. Starting with an empty board")
+        }
     }
     
     func syncPendingQuests() async{
