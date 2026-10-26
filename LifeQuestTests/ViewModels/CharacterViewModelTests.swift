@@ -184,4 +184,18 @@ struct CharacterViewModelTests {
         #expect(sut.character.gold == expectedResult)
     }
     
+    @Test("Apply drain reduces character XP and floors at 0", arguments: [
+        (1000,300,700),
+        (100,300,0),
+        (1000, 0, 1000)
+    ])
+    func testApplyDrain_ReducesXP(initialXP: Int, drainAmount: Int, expectedXP: Int){
+        let sut = CharacterViewModel()
+        sut.character.currentXp = initialXP
+        
+        sut.applyDrain(XPAmount: drainAmount)
+        
+        #expect(sut.character.currentXp == expectedXP)
+    }
+    
 }

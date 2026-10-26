@@ -122,6 +122,10 @@ class CharacterViewModel: ObservableObject {
         character.gold = max(character.gold - amount,0)
     }
     
+    func applyDrain(XPAmount: Int){
+        
+    }
+    
    
 }
 
