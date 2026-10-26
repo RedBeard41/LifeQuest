@@ -10,6 +10,7 @@ import Foundation
 @testable import LifeQuest
 
 @MainActor
+@Suite("Network Tests", .serialized)
 struct NetworkVolatilityTests {
     
     let fakeClock: FakeClock

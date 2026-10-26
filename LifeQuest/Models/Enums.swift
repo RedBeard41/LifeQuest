@@ -7,14 +7,23 @@
 
 import Foundation
 
-enum StatCategory {
+enum QuestStatus: String, Equatable, Sendable, Codable {
+    case active, completed, expired, abandoned, upcoming
+}
+
+enum SyncStatus: String, Equatable, Sendable, Codable {
+    case synced
+    case pending
+}
+
+enum StatCategory: String, Codable {
     case intelligence
     case strength
     case focus
     case charisma
 }
 
-enum QuestFrequency {
+enum QuestFrequency: String, Codable {
     case oneOff, daily, weekly
 }
 

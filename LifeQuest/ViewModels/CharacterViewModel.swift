@@ -10,9 +10,39 @@ import Combine
 
 class CharacterViewModel: ObservableObject {
     
-    @Published var character = Character()
+    @Published var character: Character
     let xpThreshold: Int = 1000
     
+    private let persistenceManager = LocalPersistenceManager()
+    private let saveURL: URL
+    
+    init(saveURL: URL? = nil){
+        if let customURL = saveURL {
+            self.saveURL = customURL
+        } else {
+            self.saveURL = LocalPersistenceManager.documentsURL(for: "character.json")
+        }
+        
+        character = Character()
+        
+        loadData()
+    }
+    
+    func saveData(){
+        do {
+            try persistenceManager.save(character, to: saveURL)
+        } catch {
+            print("Failed to save character data \(error.localizedDescription)")
+        }
+    }
+    
+    func loadData(){
+        do {
+            character = try persistenceManager.load(from: saveURL)
+        } catch {
+            print("No character data found, starting with default")
+        }
+    }
 
     func gainXp(amount: Int) {
         var amount = amount

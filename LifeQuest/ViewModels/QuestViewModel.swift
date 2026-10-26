@@ -16,20 +16,54 @@ class QuestViewModel: ObservableObject {
     let clock: TimeProvider
     let session: URLSession
     
+    private let persistenceManager = LocalPersistenceManager()
+    private let saveURL: URL
     
-    init(clock: TimeProvider, session: URLSession){
+    
+    init(clock: TimeProvider, session: URLSession, saveURL: URL? = nil){
         self.clock = clock
         self.session = session
+        
+        if let customURL = saveURL {
+            self.saveURL = customURL
+        } else{
+            self.saveURL = LocalPersistenceManager.documentsURL(for: "quests.json")
+        }
+        
+        loadData()
         
     }
     
     convenience init() {
-        self.init(clock: SystemClock(), session: URLSession.shared)
+        self.init(clock: SystemClock(), session: URLSession.shared, saveURL: nil)
     }
     
     convenience init (clock: TimeProvider) {
-        self.init(clock: clock, session: URLSession.shared)
+        self.init(clock: clock, session: URLSession.shared, saveURL: nil)
         
+    }
+    
+    convenience init (saveURL: URL){
+        
+        self.init(clock: SystemClock(), session: URLSession.shared, saveURL: saveURL)
+    }
+    
+    func saveData() {
+        do{
+            
+            try persistenceManager.save(activeQuests, to: self.saveURL)
+        } catch {
+            print("Error saving quests: \(error.localizedDescription)")
+        }
+    }
+    
+    func loadData(){
+        do{
+            
+            activeQuests = try persistenceManager.load(from: saveURL)
+        } catch{
+            print("No saved quests found. Starting with an empty board")
+        }
     }
     
     func syncPendingQuests() async{
