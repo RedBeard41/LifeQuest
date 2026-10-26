@@ -123,7 +123,11 @@ class CharacterViewModel: ObservableObject {
     }
     
     func applyDrain(XPAmount: Int){
+        character.currentXp -= XPAmount
         
+        if character.currentXp < 0 {
+            character.currentXp = 0
+        }
     }
     
    
