@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ChangeDateButton: View {
     
+    let questTitle: String
     let action: () -> Void
     
     var body: some View {
@@ -17,11 +18,12 @@ struct ChangeDateButton: View {
         }
         .buttonStyle(.bordered)
         .tint(.blue)
+        .accessibilityIdentifier("ChangeDateButton_\(questTitle)")
     }
 }
 
 #Preview {
     
-    ChangeDateButton(action: {})
+    ChangeDateButton(questTitle: "Test", action: {} )
         .padding()
 }

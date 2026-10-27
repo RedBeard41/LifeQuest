@@ -16,7 +16,7 @@ struct UpcomingQuestRow: View {
             QuestRowBaseInfo(quest: quest)
             
             HStack{
-                ChangeDateButton{}
+                ChangeDateButton(questTitle: quest.title){}
                 Spacer()
             }
             .padding(.top, 4)

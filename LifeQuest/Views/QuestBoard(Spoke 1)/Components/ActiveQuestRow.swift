@@ -17,7 +17,7 @@ struct ActiveQuestRow: View {
             
             HStack{
                 
-                ChangeDateButton {}
+                ChangeDateButton(questTitle: quest.title) {}
                 
                 Spacer()
                 
