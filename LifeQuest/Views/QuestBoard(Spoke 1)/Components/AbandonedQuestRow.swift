@@ -26,6 +26,7 @@ struct AbandonedQuestRow: View {
                 
                 .buttonStyle(.borderedProminent)
                 .tint(.gray)
+                .accessibilityIdentifier("AbandonButton_\(quest.title)")
                 
                 
                 Spacer()
@@ -35,6 +36,7 @@ struct AbandonedQuestRow: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.blue)
+                .accessibilityIdentifier("RecommitButton_\(quest.title)")
             }
             .padding(.top, 4)
         }

@@ -36,6 +36,7 @@ struct QuestBoardView: View {
                     }){
                         Image(systemName: "plus")
                     }
+                    .accessibilityIdentifier("AddQuestButton")
                 }
             }
         }
