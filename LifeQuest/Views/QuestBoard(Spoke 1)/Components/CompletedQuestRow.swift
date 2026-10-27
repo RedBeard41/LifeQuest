@@ -8,11 +8,24 @@
 import SwiftUI
 
 struct CompletedQuestRow: View {
+    
+    let quest: Quest
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack(alignment: .leading) {
+            
+            QuestRowBaseInfo(quest: quest)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(8)
+        .background(Color.secondary.opacity(0.15))
+        .cornerRadius(8)
+        .opacity(0.6)
+            
     }
 }
 
 #Preview {
-    CompletedQuestRow()
+    CompletedQuestRow(quest: .dailyCompletedMock)
+        .padding()
 }

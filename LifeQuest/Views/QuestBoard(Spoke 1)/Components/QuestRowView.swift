@@ -8,11 +8,22 @@
 import SwiftUI
 
 struct QuestRowView: View {
+    let quest: Quest
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        switch quest.status {
+        case .active:
+            ActiveQuestRow(quest: quest)
+        case .upcoming:
+            UpcomingQuestRow(quest: quest)
+        case .completed:
+            CompletedQuestRow(quest: quest)
+        case .abandoned, .expired:
+            AbandonedQuestRow(quest: quest)
+        }
     }
 }
 
 #Preview {
-    QuestRowView()
+    
 }

@@ -8,11 +8,23 @@
 import SwiftUI
 
 struct UpcomingQuestRow: View {
+    
+    let quest: Quest
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack(alignment: .leading){
+            QuestRowBaseInfo(quest: quest)
+            
+            HStack{
+                ChangeDateButton{}
+                Spacer()
+            }
+            .padding(.top, 4)
+        }
     }
 }
 
 #Preview {
-    UpcomingQuestRow()
+    UpcomingQuestRow(quest: .dailyUpcomingMock)
+        .padding()
 }

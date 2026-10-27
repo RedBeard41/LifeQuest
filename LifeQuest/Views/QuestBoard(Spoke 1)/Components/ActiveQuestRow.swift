@@ -8,11 +8,32 @@
 import SwiftUI
 
 struct ActiveQuestRow: View {
+    
+    let quest: Quest
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack(alignment: .leading){
+            QuestRowBaseInfo(quest: quest)
+            
+            HStack{
+                
+                ChangeDateButton {}
+                
+                Spacer()
+                
+                Button("Complete"){
+                    
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.green)
+                
+            }
+            .padding(.top, 4)
+        }
     }
 }
 
 #Preview {
-    ActiveQuestRow()
+    ActiveQuestRow(quest: .dailyMock)
+        .padding()
 }
