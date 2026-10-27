@@ -26,11 +26,14 @@ struct LifeQuestApp: App {
         .onChange(of: scenePhase) { oldPhase, newPhase in
             switch newPhase {
             case .active:
-//                evaluate time passage and deduct stats
+                let drain = questVM.evaluateTimePassage()
+                characterVM.applyDrain(XPAmount: drain)
                 break
                 
             case .background:
-//                save to json
+                characterVM.saveData()
+                questVM.saveData()
+                shopVM.saveData()
                 break
             case .inactive:
                 break
