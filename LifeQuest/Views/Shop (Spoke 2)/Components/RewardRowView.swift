@@ -34,6 +34,7 @@ struct RewardRowView: View {
             .buttonStyle(.borderedProminent)
             .tint(.yellow)
             .foregroundColor(.black)
+            .accessibilityIdentifier("BuyButton_\(reward.title)")
         }
         .padding(.vertical, 4)
     }

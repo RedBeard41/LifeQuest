@@ -54,6 +54,7 @@ struct ShopView: View {
                     }){
                         Image(systemName: "plus")
                     }
+                    .accessibilityIdentifier("AddRewardButton")
                 }
             }
         }
