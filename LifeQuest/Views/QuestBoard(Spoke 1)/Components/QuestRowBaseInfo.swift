@@ -10,6 +10,7 @@ import SwiftUI
 struct QuestRowBaseInfo: View {
     
     let quest: Quest
+    @State private var isShowingDetailSheet = false
     
     var body: some View {
         VStack(alignment: .leading, spacing: 4){
@@ -31,6 +32,16 @@ struct QuestRowBaseInfo: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+        .onTapGesture {
+            isShowingDetailSheet = true
+        }
+        .accessibilityIdentifier("QuestRowBaseInfo_\(quest.title)")
+        .sheet(isPresented: $isShowingDetailSheet){
+            QuestDetailSheet(quest: quest)
+        }
+        
     }
 }
 
