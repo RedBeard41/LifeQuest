@@ -35,7 +35,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"/Localized: LaunchScreen.storyboard",
-				"/Localized: Main.storyboard",
 				Assets.xcassets,
 				Models/Character.swift,
 				Models/Enums.swift,
@@ -43,7 +42,6 @@
 				Models/Reward.swift,
 				Utility/LocalPersistenceManager.swift,
 				Utility/TimeProvider.swift,
-				ViewController.swift,
 				ViewModels/CharacterViewModel.swift,
 				ViewModels/QuestViewModel.swift,
 				ViewModels/ShopViewModel.swift,
@@ -71,7 +69,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"/Localized: LaunchScreen.storyboard",
-				"/Localized: Main.storyboard",
 				Assets.xcassets,
 				Info.plist,
 				Models/Character.swift,
@@ -80,7 +77,6 @@
 				Models/Reward.swift,
 				Utility/LocalPersistenceManager.swift,
 				Utility/TimeProvider.swift,
-				ViewController.swift,
 				ViewModels/CharacterViewModel.swift,
 				ViewModels/QuestViewModel.swift,
 				ViewModels/ShopViewModel.swift,
@@ -360,7 +356,6 @@
 				INFOPLIST_FILE = LifeQuest/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -391,7 +386,6 @@
 				INFOPLIST_FILE = LifeQuest/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (

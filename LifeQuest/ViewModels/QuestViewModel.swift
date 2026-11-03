@@ -32,6 +32,8 @@ class QuestViewModel: ObservableObject {
         
         loadData()
         
+        print("QuestVM Initialized")
+        
     }
     
     convenience init() {

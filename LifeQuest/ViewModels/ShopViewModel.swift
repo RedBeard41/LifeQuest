@@ -26,6 +26,8 @@ class ShopViewModel: ObservableObject {
         
         loadData()
         
+        print("shopVM Initialized")
+        
     }
     
     func saveData(){

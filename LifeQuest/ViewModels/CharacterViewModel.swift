@@ -26,6 +26,8 @@ class CharacterViewModel: ObservableObject {
         character = Character()
         
         loadData()
+        
+        print("CharacterVM Initialized")
     }
     
     func saveData(){
