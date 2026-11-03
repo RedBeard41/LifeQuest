@@ -12,6 +12,7 @@ struct ActiveQuestRow: View {
     let quest: Quest
     
     @EnvironmentObject private var questVM: QuestViewModel
+    @EnvironmentObject private var characterVM: CharacterViewModel
     
     @State private var isShowingDateSheet: Bool = false
     @State private var showValidationError: Bool = false
@@ -29,7 +30,14 @@ struct ActiveQuestRow: View {
                 Spacer()
                 
                 Button("Complete"){
-                    _ = questVM.completeQuest(questID: quest.id)
+                    if let completedQuest = questVM.completeQuest(questID: quest.id){
+                        characterVM.gainXp(amount: completedQuest.earnedXP)
+                        characterVM.addGold(amount: completedQuest.earnedGold)
+                        
+                        for category in completedQuest.categories {
+                            characterVM.addStat(category: category, amount: completedQuest.earnedStat)
+                        }
+                    }
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.green)
