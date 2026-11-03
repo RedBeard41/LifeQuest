@@ -12,6 +12,8 @@ struct ShopView: View {
     @EnvironmentObject private var shopViewModel: ShopViewModel
     @EnvironmentObject private var characterViewModel: CharacterViewModel
     
+    @State private var isShowingAddReward = false
+    
     var body: some View {
         NavigationView {
             VStack {
@@ -50,12 +52,15 @@ struct ShopView: View {
             .toolbar{
                 ToolbarItem(placement: .primaryAction){
                     Button(action: {
-                        
+                        isShowingAddReward = true
                     }){
                         Image(systemName: "plus")
                     }
                     .accessibilityIdentifier("AddRewardButton")
                 }
+            }
+            .sheet(isPresented: $isShowingAddReward){
+                AddRewardSheet()
             }
         }
     }
