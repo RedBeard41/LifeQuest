@@ -16,14 +16,14 @@ enum SyncStatus: String, Equatable, Sendable, Codable {
     case pending
 }
 
-enum StatCategory: String, Codable {
+enum StatCategory: String, Codable, CaseIterable {
     case intelligence
     case strength
     case focus
     case charisma
 }
 
-enum QuestFrequency: String, Codable {
+enum QuestFrequency: String, Codable, CaseIterable {
     case oneOff, daily, weekly
 }
 
