@@ -52,6 +52,7 @@ struct RewardRowView: View {
         .padding(.vertical, 4)
         .alert("Not Enough Gold", isPresented: $showInsufficientGoldAlert){
             Button("OK", role: .cancel){}
+                .accessibilityIdentifier("InsufficientGoldOKButton")
             
         } message: {
             let deficit = reward.goldCost - characterVM.character.gold

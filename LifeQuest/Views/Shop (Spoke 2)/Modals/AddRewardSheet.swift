@@ -60,6 +60,7 @@ struct AddRewardSheet: View {
                     .accessibilityIdentifier("SaveAddRewardButton")
                     .alert("Invalid Reward", isPresented: $showValidationError){
                         Button("OK", role: .cancel){}
+                            .accessibilityIdentifier("DuplicateRewardOKButton")
                     } message: {
                         Text("A reward with this title already exists.")
                     }

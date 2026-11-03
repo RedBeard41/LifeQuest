@@ -43,6 +43,7 @@ struct UpcomingQuestRow: View {
             }
             .alert("Invalid Dates", isPresented: $showValidationError){
                 Button("OK", role: .cancel){}
+                    .accessibilityIdentifier("InvalidDatesOKButton")
             } message: {
                 Text("The selected dates do not match the required frequency duration")
             }
