@@ -11,13 +11,20 @@ struct ActiveQuestRow: View {
     
     let quest: Quest
     
+    @EnvironmentObject private var questVM: QuestViewModel
+    
+    @State private var isShowingDateSheet: Bool = false
+    @State private var showValidationError: Bool = false
+    
     var body: some View {
         VStack(alignment: .leading){
             QuestRowBaseInfo(quest: quest)
             
             HStack{
                 
-                ChangeDateButton(questTitle: quest.title) {}
+                ChangeDateButton(questTitle: quest.title) {
+                    isShowingDateSheet = true
+                }
                 
                 Spacer()
                 
@@ -30,11 +37,43 @@ struct ActiveQuestRow: View {
                 
             }
             .padding(.top, 4)
+            .sheet(isPresented: $isShowingDateSheet){
+                ChangeDateSheet(quest: quest){
+                    newStart, newEnd in
+                    let success = questVM.updateQuestDates(
+                        questID: quest.id,
+                        startDate: newStart,
+                        endDate: newEnd
+                    )
+                    
+                    if !success {
+                        showValidationError = true
+                    }
+                }
+            }
+            .alert("Invalid Dates", isPresented: $showValidationError){
+                Button("OK", role: .cancel){}
+            } message: {
+                Text("The selected dates do not match the required frequency duration")
+            }
         }
     }
 }
 
 #Preview {
-    ActiveQuestRow(quest: .dailyMock)
+    
+    let questVM = QuestViewModel()
+    
+    questVM.createNewQuest(
+        title: "Daily Mock",
+        categories: [.strength],
+        difficulty: 1.0,
+        frequency: .daily,
+        startDate: Date(),
+        endDate: Calendar.current.date(byAdding: .year, value: 1, to: Date())
+    )
+    
+    return ActiveQuestRow(quest:  questVM.activeQuests.first!)
+        .environmentObject(questVM)
         .padding()
 }
