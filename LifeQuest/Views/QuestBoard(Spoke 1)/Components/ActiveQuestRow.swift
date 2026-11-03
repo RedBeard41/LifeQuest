@@ -29,7 +29,7 @@ struct ActiveQuestRow: View {
                 Spacer()
                 
                 Button("Complete"){
-                    
+                    _ = questVM.completeQuest(questID: quest.id)
                 }
                 .buttonStyle(.borderedProminent)
                 .tint(.green)
