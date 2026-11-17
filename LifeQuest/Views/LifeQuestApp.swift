@@ -22,19 +22,46 @@ struct LifeQuestApp: App {
                 .environmentObject(characterVM)
                 .environmentObject(questVM)
                 .environmentObject(shopVM)
+                .onAppear {
+                    if CommandLine.arguments.contains("-UITest_DefaultState") ||
+                        CommandLine.arguments.contains("-UITest_MockActiveQuest") {
+                        
+                        questVM.activeQuests.removeAll()
+                        shopVM.availableRewards.removeAll()
+                        
+                        characterVM.character.level = 1
+                        characterVM.character.currentXp = 0
+                        characterVM.character.gold = 0
+                    }
+                    
+                    if CommandLine.arguments.contains("-UITest_MockActiveQuest"){
+                        questVM.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 1.0, frequency: .daily,
+                        startDate: Date(), endDate: Calendar.current.date(byAdding: .day, value: 10, to: Date())
+                        )
+                    }
+                }
         }
         .onChange(of: scenePhase) { oldPhase, newPhase in
+            
+            let isUITesting = CommandLine.arguments.contains("-UITesting_DefaultState") || CommandLine.arguments.contains("-UITest_MockActiveQuest")
+            
             switch newPhase {
             case .active:
-                let drain = questVM.evaluateTimePassage()
-                characterVM.applyDrain(XPAmount: drain)
-                break
+                if !isUITesting {
+                    let drain = questVM.evaluateTimePassage()
+                    characterVM.applyDrain(XPAmount: drain)
+                    break
+                    
+                }
                 
             case .background:
-                characterVM.saveData()
-                questVM.saveData()
-                shopVM.saveData()
-                break
+                if isUITesting {
+                    characterVM.saveData()
+                    questVM.saveData()
+                    shopVM.saveData()
+                    break
+                    
+                }
             case .inactive:
                 break
             @unknown default:
