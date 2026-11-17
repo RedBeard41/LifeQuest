@@ -66,6 +66,3 @@ struct DashboardPage {
     
 }
 
-struct ShopPage {
-    let app: XCUIApplication
-}
