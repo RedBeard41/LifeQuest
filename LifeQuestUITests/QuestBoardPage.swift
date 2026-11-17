@@ -26,7 +26,7 @@ struct QuestBoardPage {
     }
     
     func completeButton(forQuest title: String)->XCUIElement {
-        app.buttons["CompleteButton_\(title)")
+        app.buttons["CompleteButton_\(title)"]
     }
     
     func changeDateButton(forQuest title: String)->XCUIElement {
