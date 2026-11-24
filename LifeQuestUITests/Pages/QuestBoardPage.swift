@@ -22,7 +22,7 @@ struct QuestBoardPage {
     //MARK: - Dynamic Locators
     
     func questRow(forQuest title: String)->XCUIElement {
-        app.otherElements["QuestRowBaseInfo_\(title)"]
+        app.staticTexts["QuestRowBaseInfo_\(title)"].firstMatch
     }
     
     func completeButton(forQuest title: String)->XCUIElement {
