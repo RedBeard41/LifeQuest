@@ -36,12 +36,33 @@ struct AddQuestPage {
     }
     
     var invalidQuestAlertOKButton: XCUIElement {
-        app.buttons["InvalidQuestAlertOKButton"]
+        app.buttons["InvalidQuestOKButton"].firstMatch
     }
     
     //Dynamic Locator for stat categories
     func categoryToggle(_ category: String)-> XCUIElement {
         app.switches["Category\(category)Toggle"]
+    }
+    
+    //MARK: - Actions
+    @discardableResult
+    func typeTitle(_ title: String) -> AddQuestPage {
+        titleField.tap()
+        titleField.typeText(title)
+        return self
+    }
+    
+    @discardableResult
+    func toggleCategory(_ category: String) -> AddQuestPage {
+        let toggle = categoryToggle(category)
+        let innerSwitch = toggle.switches.firstMatch
+        
+        if innerSwitch.exists {
+            innerSwitch.tap()
+        } else {
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        return self
     }
     
     //MARK: - Navigation Actions
