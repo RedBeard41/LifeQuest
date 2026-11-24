@@ -22,23 +22,23 @@ struct DashboardPage {
     
     //Stat Meters
     var xpMeter: XCUIElement {
-        app.otherElements["XP"]
+        app.staticTexts["XPMeter"]
     }
     
     var strengthMeter: XCUIElement {
-        app.otherElements["Strength"]
+        app.staticTexts["StrengthMeter"]
     }
     
     var focusMeter: XCUIElement {
-        app.otherElements["Focus"]
+        app.staticTexts["FocusMeter"]
     }
     
     var intelligenceMeter: XCUIElement {
-        app.otherElements["Intelligence"]
+        app.staticTexts["IntelligenceMeter"]
     }
     
     var charismaMeter: XCUIElement {
-        app.otherElements["Charisma"]
+        app.staticTexts["CharismaMeter"]
     }
     
     //Base Stats
