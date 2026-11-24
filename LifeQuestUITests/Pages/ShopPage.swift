@@ -50,4 +50,10 @@ struct ShopPage{
         insufficientGoldAlertOKButton.tap()
         return self
     }
+    
+    @discardableResult
+    func tapBackToDashboard() -> DashboardPage {
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        return DashboardPage(app: app)
+    }
 }
