@@ -36,8 +36,13 @@ struct LifeQuestApp: App {
                     
                     if CommandLine.arguments.contains("-UITest_MockActiveQuest"){
                         questVM.createNewQuest(title: "Test Quest", categories: [.strength], difficulty: 1.0, frequency: .daily,
-                        startDate: Date(), endDate: Calendar.current.date(byAdding: .day, value: 10, to: Date())
+                        startDate: Date(), endDate: Calendar.current.date(byAdding: .day, value: 2, to: Date())!
                         )
+                        
+                        if !questVM.activeQuests.isEmpty {
+                            questVM.activeQuests[0].startDate = Calendar.current.date(byAdding: .day, value: -11, to: Date())!
+                            questVM.activeQuests[0].status = .abandoned
+                        }
                     }
                 }
         }
