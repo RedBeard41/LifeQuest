@@ -71,11 +71,13 @@ struct AddQuestPage {
         return ChangeDatePage(app: app)
     }
     
+    @discardableResult
     func tapSave() -> QuestBoardPage {
         saveButton.tap()
         return QuestBoardPage(app: app)
     }
     
+    @discardableResult
     func tapCancel() -> QuestBoardPage {
         cancelButton.tap()
         return QuestBoardPage(app: app)

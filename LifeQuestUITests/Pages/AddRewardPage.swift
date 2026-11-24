@@ -48,11 +48,13 @@ struct AddRewardPage {
         
     }
     
+    @discardableResult
     func tapSave()->ShopPage {
         saveButton.tap()
         return ShopPage(app: app)
     }
     
+    @discardableResult
     func tapCancel()-> ShopPage {
         cancelButton.tap()
         return ShopPage(app: app)

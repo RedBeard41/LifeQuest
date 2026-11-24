@@ -39,7 +39,7 @@ final class DashboardUITests: XCTestCase {
     }
     
     //MARK: - Test 2: Happy Path Navigation
-    func testDashboardLaunch_RoutesToQuestBoardAndShop(){
+    func testDashboardNavigation_RoutesToQuestBoardAndShop(){
         let dashboard = DashboardPage(app: app)
         
         //Navigate to Quest board and back
