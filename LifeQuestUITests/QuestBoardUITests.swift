@@ -103,7 +103,7 @@ final class QuestBoardUITests: XCTestCase {
     
     // MARK: - Test 6: Lifecycle Transitions (Recommit & Abandon)
     func testQuestLifecycle_RecommitOpensDateSheetAndAbandonRemovesQuest() {
-        app.launchArguments.append("-UITest_MockActiveQuest")
+        app.launchArguments.append("-UITest_MockAbandonedQuest")
         app.launch()
         
         let questBoard = DashboardPage(app: app).navigateToQuestBoard()
