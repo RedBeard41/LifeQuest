@@ -78,4 +78,26 @@ final class QuestBoardUITests: XCTestCase {
             
             XCTAssertTrue(questBoard.navigationTitle.waitForExistence(timeout: 2.0), "Should return to Quest Board.")
         }
+    
+    // MARK: - Test 5: Conditional UI (Modifying Dates)
+        func testChangeDateToggles_RevealDatePickers() {
+            app.launchArguments.append("-UITest_DefaultState")
+            app.launch()
+            
+            let questBoard = DashboardPage(app: app).navigateToQuestBoard()
+            let addSheet = questBoard.tapAddQuest()
+            let dateSheet = addSheet.tapSetCustomDates()
+            
+            // Pickers should not exist until toggles are switched on
+            XCTAssertFalse(dateSheet.startDatePicker.exists, "Start DatePicker should be hidden initially.")
+            XCTAssertFalse(dateSheet.endDatePicker.exists, "End DatePicker should be hidden initially.")
+            
+            dateSheet.toggleStartDate()
+            XCTAssertTrue(dateSheet.startDatePicker.waitForExistence(timeout: 2.0), "Start DatePicker should appear.")
+            
+            dateSheet.toggleEndDate()
+            XCTAssertTrue(dateSheet.endDatePicker.waitForExistence(timeout: 2.0), "End DatePicker should appear.")
+            
+            dateSheet.tapSave()
+        }
 }

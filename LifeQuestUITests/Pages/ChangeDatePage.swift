@@ -12,7 +12,7 @@ struct ChangeDatePage {
     
     //MARK: - Locators
     var hasStartDateToggle: XCUIElement {
-        app.switches["hasStartDateToggle"]
+        app.switches["HasStartDateToggle"]
     }
     
     var startDatePicker: XCUIElement {
@@ -20,7 +20,7 @@ struct ChangeDatePage {
     }
     
     var hasEndDateToggle: XCUIElement {
-        app.switches["hasEndDateToggle"]
+        app.switches["HasEndDateToggle"]
     }
     
     var endDatePicker: XCUIElement {
@@ -36,11 +36,33 @@ struct ChangeDatePage {
     }
     
     //MARK: - Actions
+    @discardableResult
+    func toggleStartDate() -> ChangeDatePage{
+        tapToggle(hasStartDateToggle)
+        return self
+    }
+    
+    @discardableResult
+    func toggleEndDate() -> ChangeDatePage{
+        tapToggle(hasEndDateToggle)
+        return self
+    }
+    
     func tapSave(){
         saveButton.tap()
     }
     
     func tapCancel(){
         cancelButton.tap()
+    }
+    
+    //MARK: - Helpers
+    private func tapToggle(_ toggle: XCUIElement){
+        let innerSwitch = toggle.switches.firstMatch
+        if innerSwitch.exists {
+            innerSwitch.tap()
+        } else {
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
     }
 }
