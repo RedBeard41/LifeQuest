@@ -60,6 +60,12 @@ struct QuestBoardPage {
         return self
     }
     
+    @discardableResult
+    func tapBackToDashboard() -> DashboardPage {
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        return DashboardPage(app: app)
+    }
+    
     //MARK: - Navigation Actions
     func tapAddQuest() -> AddQuestPage {
         addQuestButton.tap()
