@@ -20,7 +20,7 @@ struct ShopPage{
     }
     
     var availableGoldLabel: XCUIElement {
-        app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Abailable Gold:'")).firstMatch
+        app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Available Gold:'")).firstMatch
     }
     
     var insufficientGoldAlertOKButton: XCUIElement {
@@ -47,7 +47,7 @@ struct ShopPage{
     
     @discardableResult
     func tapInsufficientGoldOK() -> ShopPage{
-        insufficientGoldAlertOKButton.tap()
+        insufficientGoldAlertOKButton.firstMatch.tap()
         return self
     }
     

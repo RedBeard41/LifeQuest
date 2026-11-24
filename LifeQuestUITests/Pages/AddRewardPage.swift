@@ -40,7 +40,7 @@ struct AddRewardPage {
     
     @discardableResult
     func incrementCost(times: Int = 1)-> AddRewardPage {
-        let incrementButton = costStepper.buttons["Increment"]
+        let incrementButton = costStepper.buttons.element(boundBy: 1)
         for _ in 0..<times {
             incrementButton.tap()
         }
@@ -60,7 +60,7 @@ struct AddRewardPage {
     
     @discardableResult
     func tapDuplicateAlertOK()-> AddRewardPage {
-        duplicateRewardAlertOKButton.tap()
+        duplicateRewardAlertOKButton.firstMatch.tap()
         return self
     }
 }
