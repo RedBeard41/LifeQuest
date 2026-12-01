@@ -32,11 +32,10 @@ class QuestViewModel: ObservableObject {
         
         loadData()
         
-<<<<<<< HEAD
-=======
+
         print("QuestVM Initialized")
         
->>>>>>> lab_9_UI_Testing
+
     }
     
     convenience init() {

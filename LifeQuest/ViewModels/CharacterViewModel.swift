@@ -26,11 +26,10 @@ class CharacterViewModel: ObservableObject {
         character = Character()
         
         loadData()
-<<<<<<< HEAD
-=======
+
         
         print("CharacterVM Initialized")
->>>>>>> lab_9_UI_Testing
+
     }
     
     func saveData(){

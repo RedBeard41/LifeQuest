@@ -27,13 +27,12 @@ struct Reward: Identifiable, Codable, Equatable, Sendable {
     }
     
     
-<<<<<<< HEAD
-=======
+
 }
 
 extension Reward {
     static var mockReward: Reward{
         Reward(title: "Test", goldCost: 50)
     }
->>>>>>> lab_9_UI_Testing
+
 }
