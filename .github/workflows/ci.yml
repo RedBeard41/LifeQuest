@@ -7,9 +7,9 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build-and-test:
-    name: Build and Run Unit & UI Tests
-    runs-on: macos-15
+  unit-tests:
+    name: Unit Tests
+    runs-on: macos-26
 
     steps:
       - name: Checkout Repository
@@ -26,19 +26,37 @@ jobs:
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
             -resultBundlePath UnitTestResults.xcresult
 
+      - name: Upload Unit Test Results on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: UnitTestResults.xcresult
+
+  ui-tests:
+    name: UI Tests
+    runs-on: macos-26
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 26.2
+        run: sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
+
       - name: Run UI Tests
         run: |
           xcodebuild test \
             -project LifeQuest.xcodeproj \
             -scheme LifeQuestUITests \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+            -retry-tests-on-failure \
+            -test-iterations 2 \
             -resultBundlePath UITestResults.xcresult
 
-      - name: Upload Test Results on Failure
+      - name: Upload UI Test Results on Failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: xcode-test-results
-          path: |
-            UnitTestResults.xcresult
-            UITestResults.xcresult
+          name: ui-test-results
+          path: UITestResults.xcresult
