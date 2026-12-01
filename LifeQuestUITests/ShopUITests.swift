@@ -31,7 +31,7 @@ final class ShopUITests: XCTestCase {
         XCTAssertFalse(addReward.saveButton.isEnabled, "Save should be disabled with empty title.")
         
         // 2. Create a 30 Gold reward (starts at 10, +10 twice)
-        _ = addReward
+        addReward
             .typeTitle("Coffee Treat")
             .incrementCost(times: 2)
             .tapSave()
@@ -43,7 +43,7 @@ final class ShopUITests: XCTestCase {
         
         XCTAssertTrue(duplicateSheet.duplicateRewardAlertOKButton.waitForExistence(timeout: 2.0))
         duplicateSheet.tapDuplicateAlertOK()
-        _ = duplicateSheet.tapCancel()
+        duplicateSheet.tapCancel()
         
         // 4. Attempt to buy with 0 Gold -> triggers Insufficient Gold alert
         shop.tapBuy(forReward: "Coffee Treat")
@@ -74,7 +74,7 @@ final class ShopUITests: XCTestCase {
             let shop = dashboard.navigateToShop()
             let goldBeforePurchase = shop.availableGoldLabel.label
             
-            _ = shop.tapAddReward()
+            shop.tapAddReward()
                 .typeTitle("Quick Break")
                 .tapSave()
             
