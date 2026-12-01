@@ -16,14 +16,22 @@ enum SyncStatus: String, Equatable, Sendable, Codable {
     case pending
 }
 
+<<<<<<< HEAD
 enum StatCategory: String, Codable {
+=======
+enum StatCategory: String, Codable, CaseIterable {
+>>>>>>> lab_9_UI_Testing
     case intelligence
     case strength
     case focus
     case charisma
 }
 
+<<<<<<< HEAD
 enum QuestFrequency: String, Codable {
+=======
+enum QuestFrequency: String, Codable, CaseIterable {
+>>>>>>> lab_9_UI_Testing
     case oneOff, daily, weekly
 }
 

@@ -26,6 +26,11 @@ class ShopViewModel: ObservableObject {
         
         loadData()
         
+<<<<<<< HEAD
+=======
+        print("shopVM Initialized")
+        
+>>>>>>> lab_9_UI_Testing
     }
     
     func saveData(){

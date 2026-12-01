@@ -26,6 +26,11 @@ class CharacterViewModel: ObservableObject {
         character = Character()
         
         loadData()
+<<<<<<< HEAD
+=======
+        
+        print("CharacterVM Initialized")
+>>>>>>> lab_9_UI_Testing
     }
     
     func saveData(){
@@ -120,6 +125,14 @@ class CharacterViewModel: ObservableObject {
         
         
         character.gold = max(character.gold - amount,0)
+    }
+    
+    func applyDrain(XPAmount: Int){
+        character.currentXp -= XPAmount
+        
+        if character.currentXp < 0 {
+            character.currentXp = 0
+        }
     }
     
    
