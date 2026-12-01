@@ -45,7 +45,6 @@
 				ViewModels/CharacterViewModel.swift,
 				ViewModels/QuestViewModel.swift,
 				ViewModels/ShopViewModel.swift,
-
 				"Views/Dashboard(The Main Hub)/Components/StatMeterView.swift",
 				"Views/Dashboard(The Main Hub)/DashboardView.swift",
 				Views/LifeQuestApp.swift,
@@ -63,7 +62,6 @@
 				"Views/Shop (Spoke 2)/Components/RewardRowView.swift",
 				"Views/Shop (Spoke 2)/Modals/AddRewardSheet.swift",
 				"Views/Shop (Spoke 2)/ShopView.swift",
-
 			);
 			target = 29F2C53030489E150095D281 /* LifeQuest */;
 		};

@@ -1,0 +1,24 @@
+{
+  "configurations" : [
+    {
+      "id" : "71D6B98A-C0D9-42B1-82BE-08FCCA1C28AD",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:LifeQuest.xcodeproj",
+        "identifier" : "29F2C55030489E160095D281",
+        "name" : "LifeQuestUITests"
+      }
+    }
+  ],
+  "version" : 1
+}
