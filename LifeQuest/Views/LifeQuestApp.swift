@@ -55,9 +55,10 @@ struct LifeQuestApp: App {
                 }
         }
         .onChange(of: scenePhase) { oldPhase, newPhase in
-            
-            let isUITesting = CommandLine.arguments.contains("-UITesting_DefaultState") || CommandLine.arguments.contains("-UITest_MockActiveQuest")
-            
+            let args = CommandLine.arguments
+            let isUITesting = args.contains("-UITest_DefaultState") ||
+                                  args.contains("-UITest_MockActiveQuest") ||
+                                  args.contains("-UITest_MockAbandonedQuest")
             switch newPhase {
             case .active:
                 if !isUITesting {
@@ -68,7 +69,7 @@ struct LifeQuestApp: App {
                 }
                 
             case .background:
-                if isUITesting {
+                if !isUITesting {
                     characterVM.saveData()
                     questVM.saveData()
                     shopVM.saveData()
