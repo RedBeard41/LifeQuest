@@ -23,7 +23,7 @@ jobs:
           xcodebuild test \
             -project LifeQuest.xcodeproj \
             -scheme LifeQuest \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
             -resultBundlePath UnitTestResults.xcresult
 
       - name: Run UI Tests
@@ -31,7 +31,7 @@ jobs:
           xcodebuild test \
             -project LifeQuest.xcodeproj \
             -scheme LifeQuestUITests \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
             -resultBundlePath UITestResults.xcresult
 
       - name: Upload Test Results on Failure
